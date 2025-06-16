@@ -1,10 +1,14 @@
 package com.dzikriananda.multimatic_backend.util;
 
+import com.dzikriananda.multimatic_backend.enums.Status;
+import com.dzikriananda.multimatic_backend.model.ResponseClass;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -17,7 +21,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST) // 400 Bad Request
-    public Map<String, String> handleValidationExceptions(MethodArgumentNotValidException ex) {
+    public @ResponseBody Map<String, String> handleValidationExceptions(MethodArgumentNotValidException ex) {
         Map<String, String> response = new LinkedHashMap<>();
         StringBuilder errMessage = new StringBuilder();
 
@@ -46,18 +50,22 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     @ResponseStatus(HttpStatus.CONFLICT) // 409 Conflict
-    public ResponseEntity<Map<String, String>> handleDataIntegrityViolationException(DataIntegrityViolationException ex) {
-        Map<String, String> response = new LinkedHashMap<>();
-        response.put("status","Error");
-        if (ex.getMessage().contains("users_email_key")) { // Check for email unique constraint
-            response.put("message", "Email already exists. Please use a different email.");
+    public @ResponseBody ResponseClass<?> handleDataIntegrityViolationException(DataIntegrityViolationException ex) {
+        String message;
+        if (ex.getMessage().contains("users_email_key") || ex.getMessage().contains("unique_email")) { // Check for email unique constraint
+            message = "Email already exists. Please use a different email.";
         } else if (ex.getMessage().contains("users_username_key")) { // Check for username unique constraint
-            response.put("message", "Username already exists. Please use a different username.");
+            message = "Username already exists. Please use a different username.";
         } else {
-            response.put("message", "A database error occurred. Please try again.");
+            message = "A database error occurred. Please try again.";
         }
+        ResponseClass<?> response = new ResponseClass<>(null, Status.Error.name(),message);
+        return response;
+    }
 
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<String> handleAccessDenied(AccessDeniedException ex) {
+        return new ResponseEntity<>("Access Denied. You do not have permission to access this resource.", HttpStatus.FORBIDDEN);
     }
 
 }

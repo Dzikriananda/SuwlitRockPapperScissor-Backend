@@ -25,10 +25,14 @@ public class SecurityConfig {
             "/v3/api-docs/**",
             "/api/public/**",
             "/api/public/authenticate",
-            "/actuator/*",
+            "/actuator/**",        // Ensure Actuator endpoints are whitelisted
+            "/api/actuator/**",
             "/swagger-ui/**",
-            "api/auth/**"
+            "api/auth/**",
+            "api/v3/api-docs/**",
     };
+
+    @Autowired CorsConfig corsConfig;
 
     @Autowired
     private JwtAuthenticationFilter jwtAuthenticationFilter;
@@ -37,10 +41,14 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.csrf()
                 .disable() // Disable CSRF protection (not recommended for production)
+//                .authorizeHttpRequests(authorize -> authorize
+//                        .requestMatchers(AUTH_WHITELIST).permitAll() // Allow all requests to /auth/**
+//                        .anyRequest().authenticated() // Require authentication for all other requests
+//                )
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers(AUTH_WHITELIST).permitAll() // Allow all requests to /auth/**
                         .anyRequest().authenticated() // Require authentication for all other requests
                 )
+                .cors(c -> c.configurationSource(corsConfig))
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class); // Add the filter
         return http.build();
     }

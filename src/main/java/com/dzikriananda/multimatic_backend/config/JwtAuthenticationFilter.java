@@ -4,10 +4,18 @@ import com.dzikriananda.multimatic_backend.interfaces.AuthService;
 import com.dzikriananda.multimatic_backend.model.User;
 import com.dzikriananda.multimatic_backend.service.JwtService;
 import jakarta.servlet.FilterChain;
+import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.slf4j.Marker;
+import org.slf4j.MarkerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.ApplicationContext;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -15,42 +23,85 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerExceptionResolver;
+import org.springframework.web.servlet.HandlerExecutionChain;
+import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 
 
+@Slf4j
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    private static final String[] KEYWORD_WHITELIST = {
+            "actuator",
+            "swagger-ui"
+    };
+
+
+    private static final Logger fileLogger = LoggerFactory.getLogger("Important");
 
     @Autowired
     JwtService jwtService;
+
+    @Autowired
+    @Qualifier("requestMappingHandlerMapping") // Force Spring to use this specific bean
+    private RequestMappingHandlerMapping handlerMapping;
+
 
     @Autowired
     AuthService authService;
 
     @Autowired
     private HandlerExceptionResolver handlerExceptionResolver;
-
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
         String authHeader = request.getHeader("Authorization");
-        logger.info(authHeader);
+        fileLogger.info("Request come from user : " + request.getRemoteAddr());
+        log.info(authHeader);
+
+        String requestUri = request.getRequestURI();
+
+
+
+        // Check if the endpoint exists exclude actuator or swagger endpoint
+        // because it still can return 404 for actuator or swagger endpoint
+        Boolean isEndpointWhitelisted = false;
+        for(int i = 0; i < KEYWORD_WHITELIST.length;i++) {
+            if(requestUri.contains(KEYWORD_WHITELIST[i])) {
+                isEndpointWhitelisted = true;
+                break;
+            }
+        }
+        if(!isEndpointWhitelisted) {
+            if (!doesEndpointExist(request)) {
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);  // Send 404 response if the URL doesn't exist
+                response.getWriter().write("Endpoint not found: " + requestUri);
+                return;
+            }
+        }
+
+
+        //Check if the Bearer token exist in the request header
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
-            logger.info("Bearer not found");
+            log.info("Bearer not found");
             return;
         }
         try {
             final String jwt = authHeader.substring(7);
             String userEmail = jwtService.extractUsername(jwt);
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-            logger.info(userEmail + "Has Accessed Endpoint" + request.getRequestURI());
+            log.info(userEmail + "Has Accessed Endpoint" + request.getRequestURI());
 
             if (userEmail != null && authentication == null) {
                 User user = authService.findUserByEmail(userEmail);
                 if (jwtService.isTokenValid(jwt, user)) {
+                    log.info(userEmail + "Has Valid Access" + request.getRequestURI());
                     UsernamePasswordAuthenticationToken authenticationCredential =
                             new UsernamePasswordAuthenticationToken(userEmail,null, new ArrayList<>());
                     authenticationCredential.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
@@ -58,12 +109,28 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     filterChain.doFilter(request, response);
                 }
             } else {
-                logger.info(authentication.getName());
+                log.info(authentication.getName());
             }
         } catch(Exception e) {
-            logger.info("error" + e.getMessage());
+            log.info("error" + e.getMessage());
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             handlerExceptionResolver.resolveException(request, response, null, e);
         }
+    }
+
+    // Check if the endpoint exists in the application's handler mappings
+    private boolean doesEndpointExist(HttpServletRequest request) {
+        try {
+            // Get the request mapping handler from the application context
+            HandlerExecutionChain handler = handlerMapping.getHandler(request);
+
+            // Check if a handler exists for the given request
+            HandlerMethod handlerMethod = (HandlerMethod) handlerMapping.getHandler(request).getHandler();
+
+            return handlerMethod != null;  // Return true if handler exists
+        } catch (Exception e) {
+            log.error("Error checking if endpoint exists: " + e.getMessage());
+        }
+        return false;  // Endpoint not found
     }
 }

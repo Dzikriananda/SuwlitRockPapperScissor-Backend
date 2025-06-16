@@ -49,8 +49,10 @@ public class User implements UserDetails {
 
     @Override
     public String getUsername() {
-        return email;
+        return username;
     }
+
+    //yang dibawah belum implemented semua
 
     @Override
     public boolean isAccountNonExpired() {

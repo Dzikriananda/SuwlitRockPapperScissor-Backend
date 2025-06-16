@@ -1,0 +1,10 @@
+2025-03-06 09:10:43,306 INFO c.d.m.MultimaticBackendAppApplication [main] Starting MultimaticBackendAppApplication using Java 17.0.6 with PID 14672 (D:\springboot\Be-App\target\classes started by dzikr in D:\springboot\Be-App)
+2025-03-06 09:10:43,308 DEBUG c.d.m.MultimaticBackendAppApplication [main] Running with Spring Boot v3.4.3, Spring v6.2.3
+2025-03-06 09:10:43,310 INFO c.d.m.MultimaticBackendAppApplication [main] No active profile set, falling back to 1 default profile: "default"
+2025-03-06 09:10:48,467 DEBUG c.d.m.c.JwtAuthenticationFilter [main] Filter 'createJwtAuthenticationFilter' configured for use
+2025-03-06 09:10:50,198 INFO c.d.m.MultimaticBackendAppApplication [main] Started MultimaticBackendAppApplication in 7.28 seconds (process running for 7.93)
+2025-03-06 09:11:48,710 INFO c.d.m.MultimaticBackendAppApplication [main] Starting MultimaticBackendAppApplication using Java 17.0.6 with PID 33208 (D:\springboot\Be-App\target\classes started by dzikr in D:\springboot\Be-App)
+2025-03-06 09:11:48,712 DEBUG c.d.m.MultimaticBackendAppApplication [main] Running with Spring Boot v3.4.3, Spring v6.2.3
+2025-03-06 09:11:48,712 INFO c.d.m.MultimaticBackendAppApplication [main] No active profile set, falling back to 1 default profile: "default"
+2025-03-06 09:11:53,597 DEBUG c.d.m.c.JwtAuthenticationFilter [main] Filter 'createJwtAuthenticationFilter' configured for use
+2025-03-06 09:11:55,075 INFO c.d.m.MultimaticBackendAppApplication [main] Started MultimaticBackendAppApplication in 6.736 seconds (process running for 7.311)

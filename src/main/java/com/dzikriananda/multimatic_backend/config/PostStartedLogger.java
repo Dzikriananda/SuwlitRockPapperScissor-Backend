@@ -5,7 +5,7 @@ import org.springframework.stereotype.Component;
 import jakarta.annotation.PostConstruct;
 
 @Component
-public class RedisConnectionLogger {
+public class PostStartedLogger {
 
     @Value("${spring.redis.host}")
     private String redisHost;
@@ -13,8 +13,12 @@ public class RedisConnectionLogger {
     @Value("${spring.redis.port}")
     private int redisPort;
 
+    @Value("${spring.datasource.url}")
+    private String dbUrl;
+
     @PostConstruct
-    public void logRedisConnection() {
+    public void logConnection() {
+        System.out.println("🔌 PostgreSQL connecting to: " + dbUrl);
         System.out.println("🔌 Redis connecting to: " + redisHost + ":" + redisPort);
     }
 }

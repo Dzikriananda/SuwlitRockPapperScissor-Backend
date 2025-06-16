@@ -1,4 +1,4 @@
-version: '2'
+version: '3.8'
 
 services:
   app:
@@ -8,11 +8,15 @@ services:
     container_name: app
     depends_on:
       - db
+      - cacheDB
     environment:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/compose-postgres
       - SPRING_DATASOURCE_USERNAME=compose-postgres
       - SPRING_DATASOURCE_PASSWORD=compose-postgres
       - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SPRING_REDIS_HOST=cacheDB
+      - SPRING_REDIS_PORT=6379
+      - SPRING_PROFILES_ACTIVE=docker
     ports:
       - "8081:8080"
 
@@ -25,8 +29,17 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
-  redis:
+  cacheDB:
+    container_name: cacheDB
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
     image: "redis:alpine"
+
 
 volumes:
   postgres_data:
