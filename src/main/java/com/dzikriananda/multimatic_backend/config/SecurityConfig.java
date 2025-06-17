@@ -30,6 +30,10 @@ public class SecurityConfig {
             "/swagger-ui/**",
             "api/auth/**",
             "api/v3/api-docs/**",
+            "/api/ws-game/**",
+            "/api/ws-game",
+            "/ws-game"
+
     };
 
     @Autowired CorsConfig corsConfig;
@@ -45,8 +49,13 @@ public class SecurityConfig {
 //                        .requestMatchers(AUTH_WHITELIST).permitAll() // Allow all requests to /auth/**
 //                        .anyRequest().authenticated() // Require authentication for all other requests
 //                )
+//
+//                .authorizeHttpRequests(authorize -> authorize
+//                        .requestMatchers(AUTH_WHITELIST).permitAll()
+//                        .anyRequest().authenticated() // Require authentication for all other requests
+//                )
                 .authorizeHttpRequests(authorize -> authorize
-                        .anyRequest().authenticated() // Require authentication for all other requests
+                        .anyRequest().permitAll()// Require authentication for all other requests
                 )
                 .cors(c -> c.configurationSource(corsConfig))
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class); // Add the filter

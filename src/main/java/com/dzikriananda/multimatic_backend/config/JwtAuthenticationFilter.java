@@ -38,7 +38,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private static final String[] KEYWORD_WHITELIST = {
             "actuator",
-            "swagger-ui"
+            "swagger-ui",
+            "ws-game"
     };
 
 
@@ -63,8 +64,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String authHeader = request.getHeader("Authorization");
         fileLogger.info("Request come from user : " + request.getRemoteAddr());
         log.info(authHeader);
+        System.out.println("Request come from user : " + request.getRemoteAddr());
+
 
         String requestUri = request.getRequestURI();
+        System.out.println("uri : "+ requestUri);
 
 
 
