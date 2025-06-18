@@ -41,6 +41,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             "swagger-ui",
             "ws-game"
     };
+    //websocket harus diwhitelist karena filter ini hanya bisa mendeteksi rest-api saja, bukan websocket
 
 
     private static final Logger fileLogger = LoggerFactory.getLogger("Important");

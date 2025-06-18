@@ -20,6 +20,10 @@ public class Room {
     private Map<String, Boolean> isPlayersReady;
     private Map<String, OnlineStatus> playersOnlineStatus;
     private boolean isGameStarted;
+    private int currentRound;
+    private int currentMove;
+    private Map<String, Integer> playersRoundScore;
+
 
 
     public Room() {
@@ -30,6 +34,10 @@ public class Room {
         this.playersOnlineStatus = new HashMap<>();
         this.rockScissorsPaper = new RockScissorsPaper();
         this.isGameStarted = false;
+        this.currentRound = 0;
+        this.currentMove = 0;
+        this.playersRoundScore = new HashMap<>();
+
     }
 
 
@@ -67,13 +75,47 @@ public class Room {
         }
         System.out.println(playersScore);
         playersMove.clear();
+        currentMove++;
         isPlayersReady.put(playerOneId,false);
         isPlayersReady.put(playerTwoId,false);
+        if(currentMove == 2){
+            finishRound();
+            if(currentRound == 3) {
+                finishGame();
+            }
+        }
     }
 
-    public void disconnectPlayer(String id){
+    public void finishGame() {
+        System.out.println("Game Finished");
+        System.out.println(playersRoundScore);
+    }
+
+    public void finishRound(){
+        System.out.println("Round Finished");
+        currentMove = 0;
+        String playerOneId = onlinePlayersId.get(0);
+        String playerTwoId = onlinePlayersId.get(1);
+        int playerOneScore = playersScore.get(playerOneId);
+        int playerTwoScore = playersScore.get(playerTwoId);
+        if(playerOneScore > playerTwoScore){
+            int playerOneRoundScore = playersRoundScore.get(playerOneId);
+            playerOneRoundScore++;
+            playersRoundScore.put(playerOneId,playerOneRoundScore);
+        } else if(playerOneScore < playerTwoScore) {
+            int playerTwoRoundScore = playersRoundScore.get(playerTwoId);
+            playerTwoRoundScore++;
+            playersRoundScore.put(playerTwoId,playerTwoRoundScore);
+        }
+        playersScore.replaceAll((playerId, score) -> 0);
+        currentRound++;
+
+    }
+
+    public void disconnectPlayer(String userId){
         onlinePlayers--;
-        playersOnlineStatus.put(id,OnlineStatus.OFFLINE);
+        playersOnlineStatus.put(userId,OnlineStatus.OFFLINE);
+        System.out.println("USER with USERID " + userId + "At Room " + id + " Has Been Disconnected");
     }
 
 
@@ -84,6 +126,7 @@ public class Room {
         onlinePlayers++;
         if(!isGameStarted){
             playersScore.put(id,0);
+            playersRoundScore.put(id,0);
         }
 //        isPlayersReady.put(id,true);
     }

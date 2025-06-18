@@ -1,10 +1,7 @@
 package com.dzikriananda.multimatic_backend.controller;
 
 
-import com.dzikriananda.multimatic_backend.model.game.GameStartingRequest;
-import com.dzikriananda.multimatic_backend.model.game.JoinRoomRequest;
-import com.dzikriananda.multimatic_backend.model.game.MoveRequest;
-import com.dzikriananda.multimatic_backend.model.game.Room;
+import com.dzikriananda.multimatic_backend.model.game.*;
 import com.dzikriananda.multimatic_backend.service.BroadcastEventService;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +22,8 @@ public class WebSocketController {
     List<String> onlineRoomId = new ArrayList<>();
 
     Map<String, String> onlineSessionIdUserIdMapList = new HashMap<>();
+
+    List<OnlineUser> onlineUsers = new ArrayList<>();
 
     @Autowired
     BroadcastEventService reactiveClass;
@@ -48,7 +47,7 @@ public class WebSocketController {
                     roomList.forEach(room -> {
                         List<String> onlinePlayersId = room.getOnlinePlayersId();
                         if (onlinePlayersId.contains(userId)) {
-                            System.out.println("USER with SessionID " + sessionId + "and USERID " + userId + "At Room " + room.getId() + " Has Been Disconnected");
+                            room.disconnectPlayer(userId);
                         }
                     });
                 }
@@ -62,6 +61,9 @@ public class WebSocketController {
 
         String sessionId = headerAccessor.getSessionId();
         onlineSessionIdUserIdMapList.put(sessionId, message.getUserId());
+
+        OnlineUser user = new OnlineUser(message.getUserId(),sessionId,message.getRoomId());
+        onlineUsers.add(user);
 
 
         if (!onlineRoomId.contains(message.getRoomId())) {
