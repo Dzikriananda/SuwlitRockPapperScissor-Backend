@@ -1,6 +1,8 @@
 package com.dzikriananda.multimatic_backend.model.game;
 import com.dzikriananda.multimatic_backend.enums.OnlineStatus;
 import com.dzikriananda.multimatic_backend.enums.Result;
+import com.dzikriananda.multimatic_backend.enums.Status;
+import com.dzikriananda.multimatic_backend.service.BroadcastEventService;
 import lombok.Getter;
 import lombok.Setter;
 import java.util.ArrayList;
@@ -23,10 +25,13 @@ public class Room {
     private int currentRound;
     private int currentMove;
     private Map<String, Integer> playersRoundScore;
+    private final int maxRound;
+    private final int maxPlay;
+    private final BroadcastEventService broadcastEventService;
 
 
 
-    public Room() {
+    public Room(BroadcastEventService broadcastEventService) {
         this.onlinePlayersId = new ArrayList<>();
         this.playersScore = new HashMap<>();
         this.playersMove = new HashMap<>();
@@ -37,6 +42,9 @@ public class Room {
         this.currentRound = 0;
         this.currentMove = 0;
         this.playersRoundScore = new HashMap<>();
+        this.maxRound = 3;
+        this.maxPlay = 2;
+        this.broadcastEventService = broadcastEventService;
 
     }
 
@@ -47,9 +55,19 @@ public class Room {
         System.out.println("===============================");
         playersMove.put(playerMove.getUserId(),playerMove.getMove());
         isPlayersReady.put(playerMove.getUserId(),true);
+        playersOnlineStatus.forEach((id,userStatus) -> {
+            if(userStatus.equals(OnlineStatus.OFFLINE)){
+                moveAutoPilot(id);
+            }
+        });
         if(playersMove.get(onlinePlayersId.get(0)) != null && playersMove.get(onlinePlayersId.get(1)) != null){
             play();
         }
+    }
+
+    public void moveAutoPilot(String userId) {
+        int random = 3;
+        playersMove.put(userId,Move.PAPER);
     }
 
 
@@ -78,21 +96,20 @@ public class Room {
         currentMove++;
         isPlayersReady.put(playerOneId,false);
         isPlayersReady.put(playerTwoId,false);
-        if(currentMove == 2){
+        if(currentMove == maxPlay){
             finishRound();
-            if(currentRound == 3) {
+            if(currentRound == maxRound) {
                 finishGame();
             }
         }
     }
 
     public void finishGame() {
-        System.out.println("Game Finished");
-        System.out.println(playersRoundScore);
+        broadcastEventService.broadcastFinishedRoom(id);
+//        System.out.println("Game Finished, Score : " + playersRoundScore);
     }
 
     public void finishRound(){
-        System.out.println("Round Finished");
         currentMove = 0;
         String playerOneId = onlinePlayersId.get(0);
         String playerTwoId = onlinePlayersId.get(1);
@@ -107,6 +124,7 @@ public class Room {
             playerTwoRoundScore++;
             playersRoundScore.put(playerTwoId,playerTwoRoundScore);
         }
+        System.out.println("Round Finished, score : "+ playersRoundScore);
         playersScore.replaceAll((playerId, score) -> 0);
         currentRound++;
 
@@ -116,6 +134,11 @@ public class Room {
         onlinePlayers--;
         playersOnlineStatus.put(userId,OnlineStatus.OFFLINE);
         System.out.println("USER with USERID " + userId + "At Room " + id + " Has Been Disconnected");
+    }
+
+    public Move getPlayerMove(String userId) {
+        Move move = playersMove.get(userId);
+        return move;
     }
 
 

@@ -8,7 +8,6 @@ import org.springframework.messaging.simp.stomp.StompCommand;
 import org.springframework.messaging.simp.stomp.StompHeaderAccessor;
 import org.springframework.messaging.support.ChannelInterceptor;
 import org.springframework.stereotype.Component;
-import reactor.core.publisher.Mono;
 
 import java.util.Collections;
 import java.util.HashSet;
@@ -40,7 +39,7 @@ public class WebSocketMetricLogger implements ChannelInterceptor {
             connectedSessionIds.add(sessionId);
         } else if (command == StompCommand.DISCONNECT) {
             System.out.println("sessionID disconnected: "+sessionId);
-            reactiveClass.broadcast(sessionId);
+            reactiveClass.broadcastDisconnectedUser(sessionId);
 
             connectedSessionIds.remove(sessionId);
         }

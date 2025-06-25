@@ -81,22 +81,23 @@ public class AuthController {
             HttpHeaders headers = new HttpHeaders();
             fileLogger.info("Endpoint /login accesed with payload : " + userData.toString());
             if (userData.getUsername() == null && userData.getEmail() == null) {
-                return new ResponseEntity<>("Username or Email must be not empty", headers, HttpStatus.BAD_REQUEST);
+                return new ResponseEntity<>(new ResponseClass<>(null,Status.Error.name(),"Username or Email must be not empty"), headers, HttpStatus.BAD_REQUEST);
             }
 
             User userFromDb = authService.findUserByEmail(userData.getEmail());
 
             if (userFromDb == null) {
-                return new ResponseEntity<>("User with given email not found", headers, HttpStatus.NOT_FOUND);
+                return new ResponseEntity<>(new ResponseClass<>(null,Status.Error.name(),"User with given email not found"), headers, HttpStatus.NOT_FOUND);
             }
 
             if (!authService.matchPassword(userData.getPassword(), userFromDb.getPassword())) {
-                return new ResponseEntity<>("Password is Wrong", headers, HttpStatus.NOT_FOUND);
+                return new ResponseEntity<>(new ResponseClass<>(null,Status.Error.name(),"Credential is Wrong"), headers, HttpStatus.NOT_FOUND);
             }
             String jwtToken = jwtService.generateToken(userFromDb);
             Map<String, String> response = Map.of("token", jwtToken);
+            ResponseClass loginResponse = new ResponseClass<>(response,Status.Success.name(),"Successfully logged in");
             authService.saveUserLoggedCache(userFromDb.getEmail());
-            return ResponseEntity.status(HttpStatus.CREATED).body(response);
+            return ResponseEntity.status(HttpStatus.OK).body(loginResponse);
         } catch(Exception e) {
             log.info("Error at /login: " + e.getMessage());
             fileLogger.info("Error at /login: " + e.getMessage());

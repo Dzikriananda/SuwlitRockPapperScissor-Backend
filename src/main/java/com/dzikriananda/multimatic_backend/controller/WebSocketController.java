@@ -3,98 +3,45 @@ package com.dzikriananda.multimatic_backend.controller;
 
 import com.dzikriananda.multimatic_backend.model.game.*;
 import com.dzikriananda.multimatic_backend.service.BroadcastEventService;
+import com.dzikriananda.multimatic_backend.service.GameService;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.messaging.simp.SimpMessageHeaderAccessor;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Controller;
 
+import java.security.Principal;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Controller
 public class WebSocketController {
 
-    List<Room> roomList = new ArrayList<>();
-    List<String> onlineRoomId = new ArrayList<>();
-
-    Map<String, String> onlineSessionIdUserIdMapList = new HashMap<>();
-
-    List<OnlineUser> onlineUsers = new ArrayList<>();
+    @Autowired
+    GameService gameService;
 
     @Autowired
-    BroadcastEventService reactiveClass;
+    private SimpMessagingTemplate messagingTemplate;
 
     @MessageMapping("/room")
     @SendTo("/topic/room")
     public void game(MoveRequest moveRequest) {
-        roomList.forEach(room -> {
-            if (room.getId().equals(moveRequest.getRoomId())) {
-                room.move(moveRequest);
-            }
-        });
-
+        gameService.insertMove(moveRequest);
     }
 
-    @PostConstruct
-    public void init() {
-        reactiveClass.getDisconnectedSessionIdListener().subscribe(disconnectSessionId -> {
-            onlineSessionIdUserIdMapList.forEach((sessionId, userId) -> {
-                if (sessionId.equals(disconnectSessionId)) {
-                    roomList.forEach(room -> {
-                        List<String> onlinePlayersId = room.getOnlinePlayersId();
-                        if (onlinePlayersId.contains(userId)) {
-                            room.disconnectPlayer(userId);
-                        }
-                    });
-                }
-            });
-        });
-    }
 
     @MessageMapping("/join-room")
-    @SendTo("/topic/game-starting-status")
-    public GameStartingRequest joinRoom(JoinRoomRequest message, SimpMessageHeaderAccessor headerAccessor) throws Exception {
-
+    public void joinRoom(JoinRoomRequest message, SimpMessageHeaderAccessor headerAccessor, Principal principal) throws Exception {
+        System.out.println("join room : "+principal.getName());
         String sessionId = headerAccessor.getSessionId();
-        onlineSessionIdUserIdMapList.put(sessionId, message.getUserId());
-
-        OnlineUser user = new OnlineUser(message.getUserId(),sessionId,message.getRoomId());
-        onlineUsers.add(user);
-
-
-        if (!onlineRoomId.contains(message.getRoomId())) {
-            onlineRoomId.add(message.getRoomId());
-            Room room = new Room();
-            room.setOnlinePlayers(0);
-            room.setId(message.getRoomId());
-            roomList.add(room);
-        }
-
-        System.out.println(message.getRoomId());
-
-        if (onlineRoomId.contains(message.getRoomId())) {
-            System.out.println("room existed");
-            for (Room room : roomList) {
-                if (room.getId().equals(message.getRoomId())) {
-                    if (room.getOnlinePlayers() < 2) {
-                        room.addPlayer(message.getUserId());
-                        if (room.getOnlinePlayers() == 2) {
-                           if(room.isGameStarted()){
-                               //TO DO
-                            } else {
-                               System.out.println("Game for Room " + room.getId() + " Is Started");
-                               return new GameStartingRequest(true);
-                           }
-                        }
-                    }
-                }
-            }
-        }
-        return new GameStartingRequest(false);
+        GameStartingRequest response = gameService.joinRoom(message, sessionId);
+        response.getUserId().forEach(userId -> {
+            messagingTemplate.convertAndSendToUser(userId, "/queue/game-status", response);
+        });
     }
-
 }

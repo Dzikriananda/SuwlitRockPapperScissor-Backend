@@ -1,0 +1,23 @@
+package com.dzikriananda.multimatic_backend.controller;
+
+import com.dzikriananda.multimatic_backend.model.game.GameStatus;
+import com.dzikriananda.multimatic_backend.service.GameService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/game")
+public class GameRestController {
+    @Autowired
+    GameService gameService;
+
+
+    @GetMapping("/game-status")
+    public GameStatus getGameState(@RequestParam String roomId, @RequestParam String userId) {
+        return gameService.getRoomState(userId,roomId);
+    }
+
+}
