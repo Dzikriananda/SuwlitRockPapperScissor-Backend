@@ -49,8 +49,19 @@ public class GameService {
     public void listenForFinishedGame() {
         reactiveClass.getFinishedRoomListener().subscribe(finishedRoomId -> {
             System.out.println("Game Finished at room " + finishedRoomId);
+            addUsersScoreToDb(finishedRoomId);
             roomList.remove(finishedRoomId);
         });
+    }
+
+    public void addUsersScoreToDb(String roomId) {
+        List<GameResult> usersResult = roomList.get(roomId).getUsersGameResult();
+        usersResult.forEach(gameResult -> {
+            System.out.println("user : " + gameResult.getUserId() + " Score : " + gameResult.getScore());
+        });
+        /*
+            TODO ADD USERS SCORE AFTER FINISHED GAME TO THE DB
+        */
     }
 
     public void insertMove(MoveRequest moveRequest) {

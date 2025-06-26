@@ -37,7 +37,6 @@ public class WebSocketController {
 
     @MessageMapping("/join-room")
     public void joinRoom(JoinRoomRequest message, SimpMessageHeaderAccessor headerAccessor, Principal principal) throws Exception {
-        System.out.println("join room : "+principal.getName());
         String sessionId = headerAccessor.getSessionId();
         GameStartingRequest response = gameService.joinRoom(message, sessionId);
         response.getUserId().forEach(userId -> {

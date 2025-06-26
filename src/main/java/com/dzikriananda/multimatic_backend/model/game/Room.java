@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
 
 @Getter
 @Setter
@@ -28,6 +29,8 @@ public class Room {
     private final int maxRound;
     private final int maxPlay;
     private final BroadcastEventService broadcastEventService;
+    private List<GameResult> usersGameResult;
+    private final int scoreMultiplier;
 
 
 
@@ -45,6 +48,8 @@ public class Room {
         this.maxRound = 3;
         this.maxPlay = 2;
         this.broadcastEventService = broadcastEventService;
+        this.usersGameResult = new ArrayList<>();
+        this.scoreMultiplier = 50;
 
     }
 
@@ -66,8 +71,15 @@ public class Room {
     }
 
     public void moveAutoPilot(String userId) {
-        int random = 3;
-        playersMove.put(userId,Move.PAPER);
+        int random = ThreadLocalRandom.current().nextInt(1, 4);
+        // Convert number to Move enum
+        Move randomMove = switch (random) {
+            case 1 -> Move.ROCK;
+            case 2 -> Move.PAPER;
+            default -> Move.SCISSORS;
+        };
+        // Put move into the map
+        playersMove.put(userId, randomMove);
     }
 
 
@@ -105,8 +117,11 @@ public class Room {
     }
 
     public void finishGame() {
+        playersRoundScore.forEach((id,score) -> {
+            GameResult userResult = new GameResult(id,score * scoreMultiplier);
+            usersGameResult.add(userResult);
+        });
         broadcastEventService.broadcastFinishedRoom(id);
-//        System.out.println("Game Finished, Score : " + playersRoundScore);
     }
 
     public void finishRound(){
