@@ -1,0 +1,64 @@
+2025-06-26 14:47:51 [http-nio-8080-exec-4] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 14:48:07 [http-nio-8080-exec-3] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 14:48:10 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 14:48:17 [http-nio-8080-exec-5] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 14:48:17 [http-nio-8080-exec-5] INFO  Important -  ======== START REGISTRATION STATEMENT ========== 
+2025-06-26 14:48:17 [http-nio-8080-exec-5] INFO  Important - {"username":"Ambasingh12aaa24","email":"Ambasingh12aaa24@yahoo.com","password":"MAS_AMBA_Ambasingh12aaa24"}
+2025-06-26 14:48:17 [http-nio-8080-exec-5] INFO  Important -  ======== END REGISTRATION STATEMENT ========== 
+2025-06-26 14:48:26 [http-nio-8080-exec-8] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 14:48:26 [http-nio-8080-exec-8] INFO  Important -  ======== START REGISTRATION STATEMENT ========== 
+2025-06-26 14:48:27 [http-nio-8080-exec-8] INFO  Important - {"username":"Ambasingh12aaa2AA4","email":"Ambasingh12aaa2AA4@yahoo.com","password":"MAS_AMBA_Ambasingh12aaa24"}
+2025-06-26 14:48:27 [http-nio-8080-exec-8] INFO  Important -  ======== END REGISTRATION STATEMENT ========== 
+2025-06-26 14:48:30 [http-nio-8080-exec-7] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 14:48:30 [http-nio-8080-exec-7] INFO  Important -  ======== START REGISTRATION STATEMENT ========== 
+2025-06-26 14:48:30 [http-nio-8080-exec-7] INFO  Important - Error while register:JDBC exception executing SQL [INSERT INTO users(email, username, password) VALUES (?, ?, ?) RETURNING id] [ERROR: duplicate key value violates unique constraint "users_email_key"
+  Detail: Key (email)=(Ambasingh12aaa2AA4@yahoo.com) already exists.] [n/a]; SQL [n/a]; constraint [users_email_key]
+2025-06-26 14:49:02 [http-nio-8080-exec-9] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 14:49:02 [http-nio-8080-exec-9] INFO  Important -  ======== START REGISTRATION STATEMENT ========== 
+2025-06-26 14:49:03 [http-nio-8080-exec-9] INFO  Important - {"username":"Ambasingh12aaAAa2AA4","email":"Ambasingh12aaAAAa2AA4@yahoo.com","password":"MAS_AMBA_Ambasingh12aaa24"}
+2025-06-26 14:49:03 [http-nio-8080-exec-9] INFO  Important -  ======== END REGISTRATION STATEMENT ========== 
+2025-06-26 14:49:09 [http-nio-8080-exec-6] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 14:49:09 [http-nio-8080-exec-6] INFO  Important -  ======== START REGISTRATION STATEMENT ========== 
+2025-06-26 14:49:09 [http-nio-8080-exec-6] INFO  Important - Error while register:JDBC exception executing SQL [INSERT INTO users(email, username, password) VALUES (?, ?, ?) RETURNING id] [ERROR: duplicate key value violates unique constraint "users_email_key"
+  Detail: Key (email)=(Ambasingh12aaAAAa2AA4@yahoo.com) already exists.] [n/a]; SQL [n/a]; constraint [users_email_key]
+2025-06-26 14:51:00 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 14:51:00 [http-nio-8080-exec-2] INFO  Important -  ======== START REGISTRATION STATEMENT ========== 
+2025-06-26 14:51:00 [http-nio-8080-exec-2] INFO  Important - {"username":"Ambasingh12aaAAa2AaaaA4","email":"Ambasingh12aaAAAa2AA4@yahaaaoo.com","password":"MAS_AMBA_Ambasingh12aaa24"}
+2025-06-26 14:51:00 [http-nio-8080-exec-2] INFO  Important -  ======== END REGISTRATION STATEMENT ========== 
+2025-06-26 14:51:08 [http-nio-8080-exec-3] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 14:51:08 [http-nio-8080-exec-3] INFO  Important -  ======== START REGISTRATION STATEMENT ========== 
+2025-06-26 14:51:08 [http-nio-8080-exec-3] INFO  Important - Error while register:JDBC exception executing SQL [INSERT INTO users(email, username, password,user_id) VALUES (?, ?, ?, ?) RETURNING id] [ERROR: duplicate key value violates unique constraint "unique_user_id"
+  Detail: Key (user_id)=(amba) already exists.] [n/a]; SQL [n/a]; constraint [unique_user_id]
+2025-06-26 15:08:46 [http-nio-8080-exec-5] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 15:08:46 [http-nio-8080-exec-5] INFO  Important -  ======== START REGISTRATION STATEMENT ========== 
+2025-06-26 15:08:46 [http-nio-8080-exec-5] INFO  Important - {"username":"Ambasingh12aaaaAAa2AaaaaA4","email":"Ambasingh12aaAAAa2AA4@yahaaaaoao.com","password":"MAS_AMBA_Ambasingh12aaa24"}
+2025-06-26 15:08:46 [http-nio-8080-exec-5] INFO  Important -  ======== END REGISTRATION STATEMENT ========== 
+2025-06-26 15:08:49 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 15:08:49 [http-nio-8080-exec-2] INFO  Important -  ======== START REGISTRATION STATEMENT ========== 
+2025-06-26 15:08:49 [http-nio-8080-exec-2] INFO  Important - Error while register:JDBC exception executing SQL [INSERT INTO users(email, username, password,user_id) VALUES (?, ?, ?, ?) RETURNING id] [ERROR: duplicate key value violates unique constraint "users_email_key"
+  Detail: Key (email)=(Ambasingh12aaAAAa2AA4@yahaaaaoao.com) already exists.] [n/a]; SQL [n/a]; constraint [users_email_key]
+2025-06-26 15:08:52 [http-nio-8080-exec-8] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 15:08:52 [http-nio-8080-exec-8] INFO  Important -  ======== START REGISTRATION STATEMENT ========== 
+2025-06-26 15:08:52 [http-nio-8080-exec-8] INFO  Important - {"username":"Ambasingh12aaaaAAa2AaaasaaA4","email":"Ambasingh12aaAAAa2AA4@yahasaaaaoao.com","password":"MAS_AMBA_Ambasingh12aaa24"}
+2025-06-26 15:08:52 [http-nio-8080-exec-8] INFO  Important -  ======== END REGISTRATION STATEMENT ========== 
+2025-06-26 15:10:30 [http-nio-8080-exec-1] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 15:10:30 [http-nio-8080-exec-1] INFO  Important -  ======== START REGISTRATION STATEMENT ========== 
+2025-06-26 15:10:31 [http-nio-8080-exec-1] INFO  Important - {"username":"Ambasingh12aaaa21aasaaA4","email":"Ambasingh1232AA4@yahasaaaaoao.com","password":"MAS_AMBA_Ambasingh12aaa24"}
+2025-06-26 15:10:31 [http-nio-8080-exec-1] INFO  Important -  ======== END REGISTRATION STATEMENT ========== 
+2025-06-26 15:10:38 [http-nio-8080-exec-3] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 15:10:38 [http-nio-8080-exec-3] INFO  Important -  ======== START REGISTRATION STATEMENT ========== 
+2025-06-26 15:10:38 [http-nio-8080-exec-3] INFO  Important - {"username":"Ambasingh12aaaa21aaasaaA4","email":"Ambasingh1232AA4@yahasaaaaoaso.com","password":"MAS_AMBA_Ambasingh12aaa24"}
+2025-06-26 15:10:38 [http-nio-8080-exec-3] INFO  Important -  ======== END REGISTRATION STATEMENT ========== 
+2025-06-26 15:26:12 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 15:26:12 [http-nio-8080-exec-2] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=Ambasingh1232AA4@yahasaaaaoaso.com, password=MAS_AMBA_Ambasingh12aaa24)
+2025-06-26 15:26:12 [http-nio-8080-exec-2] INFO  Important - Error at /login: Cannot get Jedis connection
+2025-06-26 15:27:13 [http-nio-8080-exec-3] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 15:27:13 [http-nio-8080-exec-3] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=Ambasingh1232AA4@yahasaaaaoaso.com, password=MAS_AMBA_Ambasingh12aaa24)
+2025-06-26 15:27:22 [http-nio-8080-exec-5] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 15:27:22 [http-nio-8080-exec-5] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=Ambasingh1232AA4@yahasaaaaoaso.com, password=MAS_AMBA_Ambasingh12aaa24)
+2025-06-26 15:34:51 [http-nio-8080-exec-8] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 15:34:51 [http-nio-8080-exec-8] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=Ambasingh1232AA4@yahasaaaaoaso.com, password=MAS_AMBA_Ambasingh12aaa24)
+2025-06-26 16:03:40 [http-nio-8080-exec-10] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 16:03:40 [http-nio-8080-exec-10] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=Ambasingh1232AA4@yahasaaaaoaso.com, password=MAS_AMBA_Ambasingh12aaa24)
+2025-06-26 16:03:41 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-06-26 16:03:41 [http-nio-8080-exec-2] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=Ambasingh1232AA4@yahasaaaaoaso.com, password=MAS_AMBA_Ambasingh12aaa24)
