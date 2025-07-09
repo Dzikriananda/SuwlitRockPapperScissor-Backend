@@ -19,7 +19,7 @@ public class Room {
     private Map<String, Integer> playersScore;
     private Map<String, Move> playersMove;
     private RockScissorsPaper rockScissorsPaper;
-    private Map<String, Boolean> isPlayersReady;
+    private Map<String, Boolean> isPlayersMoveReady;
     private Map<String, OnlineStatus> playersOnlineStatus;
     private boolean isGameStarted;
     private int currentRound;
@@ -37,7 +37,7 @@ public class Room {
         this.onlinePlayersId = new ArrayList<>();
         this.playersScore = new HashMap<>();
         this.playersMove = new HashMap<>();
-        this.isPlayersReady = new HashMap<>();
+        this.isPlayersMoveReady = new HashMap<>();
         this.playersOnlineStatus = new HashMap<>();
         this.rockScissorsPaper = new RockScissorsPaper();
         this.isGameStarted = false;
@@ -58,15 +58,20 @@ public class Room {
         System.out.println(playerMove.getMove());
         System.out.println("===============================");
         playersMove.put(playerMove.getUserId(),playerMove.getMove());
-        isPlayersReady.put(playerMove.getUserId(),true);
+        isPlayersMoveReady.put(playerMove.getUserId(),true);
         playersOnlineStatus.forEach((id,userStatus) -> {
             if(userStatus.equals(OnlineStatus.OFFLINE)){
                 moveAutoPilot(id);
             }
         });
-        if(playersMove.get(onlinePlayersId.get(0)) != null && playersMove.get(onlinePlayersId.get(1)) != null){
+        if( isPlayersMoveReady.get(onlinePlayersId.get(0)) && isPlayersMoveReady.get(onlinePlayersId.get(1)) ){
+            System.out.println("play game");
             play();
         }
+//        if(playersMove.get(onlinePlayersId.get(0)) != null && playersMove.get(onlinePlayersId.get(1)) != null){
+//            System.out.println("play game");
+//            play();
+//        }
     }
 
     public void moveAutoPilot(String userId) {
@@ -76,7 +81,6 @@ public class Room {
             case 2 -> Move.PAPER;
             default -> Move.SCISSORS;
         };
-        // Put move into the map
         playersMove.put(userId, randomMove);
     }
 
@@ -102,10 +106,14 @@ public class Room {
             //Draw
         }
         System.out.println(playersScore);
-        playersMove.clear();
+        //Send broadcast to game service
+        broadcastEventService.broadcastGameResultRoomId(id);
+
+        //Dont need to clear playersMove as the autopilot is based on userOnline status, not nullability of playersMove
+//        playersMove.clear();
         currentMove++;
-        isPlayersReady.put(playerOneId,false);
-        isPlayersReady.put(playerTwoId,false);
+        isPlayersMoveReady.put(playerOneId,false);
+        isPlayersMoveReady.put(playerTwoId,false);
         if(currentMove == maxPlay){
             finishRound();
             if(currentRound == maxRound) {
@@ -144,9 +152,17 @@ public class Room {
     }
 
     public void disconnectPlayer(String userId){
-        onlinePlayers--;
-        playersOnlineStatus.put(userId,OnlineStatus.OFFLINE);
-        System.out.println("USER with USERID " + userId + "At Room " + id + " Has Been Disconnected");
+        if(playersOnlineStatus.get(userId).equals(OnlineStatus.ONLINE)) {
+            onlinePlayers--;
+            playersOnlineStatus.put(userId,OnlineStatus.OFFLINE);
+            System.out.println("USER with USERID " + userId + "At Room " + id + " Has Been Disconnected");
+        } else {
+            System.out.println("Disconnected User Try to disconenct Violation " + userId + "At Room " + id);
+        }
+    }
+
+    public boolean isUserOnline(String userId) {
+        return playersOnlineStatus.get(userId).equals(OnlineStatus.ONLINE);
     }
 
     public Move getPlayerMove(String userId) {

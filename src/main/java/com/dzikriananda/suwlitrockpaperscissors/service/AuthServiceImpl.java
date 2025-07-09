@@ -74,7 +74,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public Void saveUserLoggedCache(String email) {
-        redisService.saveDataAsSet("loggedUsers",email);
+        redisService.saveSetData("loggedUsers",email);
         return null;
     }
 
@@ -82,4 +82,13 @@ public class AuthServiceImpl implements AuthService {
     public Set<Object> getAllLoggedUsers() {
         return redisService.getSetData("loggedUsers");
     }
+
+    @Override
+    public String getUsername(String userId) {
+        List<Object> result = authRepository.findUsername(userId);
+        String username = (String) result.get(0);
+        return username;
+    }
+
+
 }

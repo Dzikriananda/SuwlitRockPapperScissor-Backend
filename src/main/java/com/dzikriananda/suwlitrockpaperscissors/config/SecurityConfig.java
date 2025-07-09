@@ -42,18 +42,13 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.csrf()
                 .disable() // Disable CSRF protection (not recommended for production)
-//                .authorizeHttpRequests(authorize -> authorize
-//                        .requestMatchers(AUTH_WHITELIST).permitAll() // Allow all requests to /auth/**
-//                        .anyRequest().authenticated() // Require authentication for all other requests
-//                )
-//
-//                .authorizeHttpRequests(authorize -> authorize
-//                        .requestMatchers(AUTH_WHITELIST).permitAll()
-//                        .anyRequest().authenticated() // Require authentication for all other requests
-//                )
                 .authorizeHttpRequests(authorize -> authorize
-                        .anyRequest().permitAll()// Require authentication for all other requests
+                        .requestMatchers(AUTH_WHITELIST).permitAll() // Allow all requests to /auth/**
+                        .anyRequest().authenticated() // Require authentication for all other requests
                 )
+//                .authorizeHttpRequests(authorize -> authorize
+//                        .anyRequest().permitAll()// Require authentication for all other requests
+//                )
                 .cors(c -> c.configurationSource(corsConfig))
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class); // Add the filter
         return http.build();

@@ -13,4 +13,6 @@ public interface AuthService {
     Void saveUserLoggedCache(String email);
     Boolean matchPassword(String plainPassword,String hashedPassword);
     Set<Object> getAllLoggedUsers();
+
+    String getUsername(String userId);
 }

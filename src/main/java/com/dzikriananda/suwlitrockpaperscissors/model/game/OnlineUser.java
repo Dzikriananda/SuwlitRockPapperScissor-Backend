@@ -7,12 +7,14 @@ import lombok.Setter;
 @Setter
 public class OnlineUser {
     private String userId;
+    private String username;
     private String sessionId;
     private String roomId;
 
-    public OnlineUser(String userId, String sessionId, String roomId){
+    public OnlineUser(String userId, String sessionId, String roomId,String username){
         this.userId = userId;
         this.sessionId = sessionId;
         this.roomId = roomId;
+        this.username = username;
     }
 }

@@ -10,11 +10,13 @@ import java.util.Map;
 public class GameStatus {
     private Map<String, Integer> playersScore;
     private Map<String, Integer> playersRoundScore;
-    private Move playerLastMove;
+    private Map<String, String> playersUsername;
+    private Map<String, Move> playerLastMove;
 
-    public GameStatus(Map<String, Integer> playersScore,Map<String, Integer> playersRoundScore,Move playerLastMove){
+    public GameStatus(Map<String, Integer> playersScore,Map<String, Integer> playersRoundScore,Map<String, Move> playerLastMove,Map<String, String> playersUsername){
         this.playersScore = playersScore;
         this.playersRoundScore = playersRoundScore;
         this.playerLastMove = playerLastMove;
+        this.playersUsername = playersUsername;
     }
 }

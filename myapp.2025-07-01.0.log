@@ -1,0 +1,14 @@
+2025-07-01 19:37:46 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-07-01 19:37:46 [http-nio-8080-exec-2] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=laquariusbrown@gmail.com, password=abcdefgh)
+2025-07-01 19:37:56 [http-nio-8080-exec-10] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-07-01 19:37:56 [http-nio-8080-exec-10] INFO  Important -  ======== START REGISTRATION STATEMENT ========== 
+2025-07-01 19:37:56 [http-nio-8080-exec-10] INFO  Important - {"username":"plb_dreamybull_xxx","email":"laquariusbrown@gmail.com","password":"abcdefgh"}
+2025-07-01 19:37:56 [http-nio-8080-exec-10] INFO  Important -  ======== END REGISTRATION STATEMENT ========== 
+2025-07-01 19:37:59 [http-nio-8080-exec-4] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-07-01 19:37:59 [http-nio-8080-exec-4] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=laquariusbrown@gmail.com, password=abcdefgh)
+2025-07-01 19:38:52 [http-nio-8080-exec-5] INFO  Important - Request come from user : 127.0.0.1
+2025-07-01 19:48:52 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-07-01 19:48:52 [http-nio-8080-exec-2] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=laquariusbrown@gmail.com, password=abcdefgh)
+2025-07-01 19:50:06 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-07-01 19:50:06 [http-nio-8080-exec-2] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=laquariusbrown@gmail.com, password=abcdefgh)
+2025-07-01 19:51:39 [http-nio-8080-exec-4] INFO  Important - Request come from user : 127.0.0.1

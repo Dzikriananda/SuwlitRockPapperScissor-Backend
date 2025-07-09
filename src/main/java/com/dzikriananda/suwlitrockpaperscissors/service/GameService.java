@@ -1,6 +1,7 @@
 package com.dzikriananda.suwlitrockpaperscissors.service;
 
 
+import com.dzikriananda.suwlitrockpaperscissors.interfaces.AuthService;
 import com.dzikriananda.suwlitrockpaperscissors.model.game.*;
 import com.dzikriananda.suwlitrockpaperscissors.util.StringHelper;
 import jakarta.annotation.PostConstruct;
@@ -8,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -17,6 +19,8 @@ public class GameService {
     Map<String, Room> roomList = new ConcurrentHashMap<>();
 
 
+
+    //Key is Session ID, not UserId
     Map<String, OnlineUser> onlineUsers = new ConcurrentHashMap<>();
 
 
@@ -24,39 +28,136 @@ public class GameService {
     BroadcastEventService reactiveClass;
 
     @Autowired
+    RedisService redisService;
+
+    @Autowired
     private StringHelper stringHelper;
+
+    @Autowired
+    AuthService authService;
 
 
     @PostConstruct
     public void init() {
        listenForDisconnectedUser();
        listenForFinishedGame();
+       listenForFinishedMove();
     }
 
+
+
     public void listenForDisconnectedUser() {
-        reactiveClass.getDisconnectedSessionIdListener().subscribe(disconnectSessionId -> {
-            OnlineUser disconnectedUser = onlineUsers.get(disconnectSessionId);
-            Room room = roomList.get(disconnectedUser.getRoomId());
-            if(room != null){
+        reactiveClass.getDisconnectedSessionIdListener()
+            .onErrorContinue((throwable, value) -> {
+                System.err.println("Error while handling disconnected user sessionID: " + value);
+                throwable.printStackTrace();
+            })
+            .subscribe(disconnectSessionId -> {
+            System.out.println("Broadcast for disconnected User received : "+ disconnectSessionId);
+            try {
+                OnlineUser disconnectedUser = onlineUsers.get(disconnectSessionId);
+                if (disconnectedUser == null) {
+                    System.out.println("Disconnect ignored: Unknown sessionId = " + disconnectSessionId);
+                    return;
+                }
+
+                Room room = roomList.get(disconnectedUser.getRoomId());
+                if (room == null) {
+                    System.out.println("Disconnect ignored: No room found for sessionId = " + disconnectSessionId);
+                    return;
+                }
+
+                if (!room.isUserOnline(disconnectedUser.getUserId())) {
+                    System.out.println("Disconnect ignored: User already disconnected. sessionId = " + disconnectSessionId);
+                    return;
+                }
+
+                // Actual disconnection
                 room.disconnectPlayer(disconnectedUser.getUserId());
+                System.out.println("User disconnected from room " + room.getId() + ". Remaining players: " + room.getOnlinePlayers());
+
+                if (room.getOnlinePlayers() == 0) {
+                    finishRoomPrematurely(room.getId());
+                }
+
+            } catch (Exception e) {
+                System.err.println("Error handling disconnect for sessionId = " + disconnectSessionId);
+                e.printStackTrace();
             }
-            if(room.getOnlinePlayers() == 0){
-                finishRoomPrematurely(room.getId());
-            }
+//            try {
+//                OnlineUser disconnectedUser = onlineUsers.get(disconnectSessionId);
+//                if(disconnectedUser != null) {
+//                    Room room = roomList.get(disconnectedUser.getRoomId());
+//                    if (room != null) {
+//                        boolean isUserOnline = room.isUserOnline(disconnectedUser.getUserId());
+//                        if(isUserOnline) {
+//                            room.disconnectPlayer(disconnectedUser.getUserId());
+//                            System.out.println("Online Players at Room : "+ room.getId() + " After Disconnected one player : " + room.getOnlinePlayers());
+//                            if(room.getOnlinePlayers() == 0){
+//                                finishRoomPrematurely(room.getId());
+//                            }
+//                        } else {
+//                            System.out.println("A User Try to Disconnect more than 1 time :" + disconnectSessionId);
+//                        }
+//                    } else {
+//                        System.out.println("A User Try to Disconnect more than 1 time :" + disconnectSessionId);
+//                    }
+//                } else {
+//                    System.out.println("A User Try to Disconnect more than 1 time :" + disconnectSessionId);
+//                }
+//
+//            } catch (Exception e) {
+//                System.err.println("Error handling disconnected user listener : " + disconnectSessionId);
+//                e.printStackTrace();
+//
+//            }
         });
     }
 
     public void finishRoomPrematurely(String roomId) {
         System.out.println("Because of all players has been disconnected, Deleting Game at room : "+roomId);
+        redisService.deleteSetData("online_rooms",roomId);
         roomList.remove(roomId);
     }
 
     public void listenForFinishedGame() {
-        reactiveClass.getFinishedRoomListener().subscribe(finishedRoomId -> {
-            System.out.println("Game Finished at room " + finishedRoomId);
-            addUsersScoreToDb(finishedRoomId);
-            roomList.remove(finishedRoomId);
-        });
+        reactiveClass.getFinishedRoomListener()
+                .onErrorContinue((throwable, value) -> {
+                    System.err.println("Error while handling finished Game " + value);
+                    throwable.printStackTrace();
+                }).
+                subscribe(finishedRoomId -> {
+                    try{
+                        System.out.println("Game Finished at room " + finishedRoomId);
+                        redisService.deleteSetData("online_rooms",finishedRoomId);
+                        addUsersScoreToDb(finishedRoomId);
+                        roomList.remove(finishedRoomId);
+                    } catch (Exception e) {
+                        System.err.println("Error while handling finished Game " + finishedRoomId);
+                        e.printStackTrace();
+                    }
+                }
+        );
+    }
+
+    public void listenForFinishedMove() {
+        reactiveClass.getGameResultRoomIdListener()
+                .onErrorContinue((throwable, value) -> {
+                    System.err.println("Error while handling finished Move" + value);
+                    throwable.printStackTrace();
+                }).
+                subscribe(finishedMoveRoomId -> {
+                            try{
+                                GameStatus result = getRoomState(null,finishedMoveRoomId);
+                                List<String> userIds = roomList.get(finishedMoveRoomId).getOnlinePlayersId();
+                                GameStatusWrapperForBroadcast broadcastData = new GameStatusWrapperForBroadcast(result,userIds);
+                                reactiveClass.broadcastGamePlayResult(broadcastData);
+                            } catch (Exception e) {
+                                System.err.println("Error while handling finished Game " + finishedMoveRoomId);
+                                e.printStackTrace();
+                            }
+                        }
+                );
     }
 
     public void addUsersScoreToDb(String roomId) {
@@ -70,13 +171,24 @@ public class GameService {
     }
 
     public void insertMove(MoveRequest moveRequest) {
+        System.out.println(moveRequest.getMove());
+        System.out.println(moveRequest.getRoomId());
+        System.out.println(moveRequest.getUserId());
+
         Room room = roomList.get(moveRequest.getRoomId());
         room.move(moveRequest);
     }
 
     public GameStatus getRoomState(String userId, String roomId) {
         Room room = roomList.get(roomId);
-        GameStatus roomState = new GameStatus(room.getPlayersScore(),room.getPlayersRoundScore(),room.getPlayerMove(userId));
+        Map<String,String> playersUsername = new HashMap<>();
+        room.getOnlinePlayersId().forEach(
+                id -> {
+                    String username = authService.getUsername(id);
+                    playersUsername.put(id,username);
+                }
+        );
+        GameStatus roomState = new GameStatus(room.getPlayersScore(),room.getPlayersRoundScore(),room.getPlayersMove(),playersUsername);
         return roomState;
     }
 
@@ -89,13 +201,16 @@ public class GameService {
             do { roomId = stringHelper.generateRoomId();}
             while (roomList.containsKey(roomId));
         }
-        OnlineUser user = new OnlineUser(message.getUserId(),sessionId,roomId);
+        String username = authService.getUsername(message.getUserId());
+        //todo add usernames to redis cache
+        OnlineUser user = new OnlineUser(message.getUserId(),sessionId,roomId,username);
         onlineUsers.put(sessionId,user);
 
         roomList.computeIfAbsent(roomId, id -> {
             Room newRoom = new Room(reactiveClass);
             newRoom.setOnlinePlayers(0);
             newRoom.setId(id);
+            redisService.saveSetData("online_rooms",id);
             return newRoom;
         });
 
@@ -104,17 +219,29 @@ public class GameService {
             room.addPlayer(message.getUserId());
             if(room.getOnlinePlayers() == 2){
                 if(room.isGameStarted()) {
+                    //TODO CONTINUE FROM DISCONNECT FEATURE, RETURN LATEST GAMESTATE
 
                 } else {
+                    Map<String,String> playersUsername = new HashMap<>();
+                    room.getOnlinePlayersId().forEach(
+                            id -> {
+                                String uName = authService.getUsername(id);
+                                playersUsername.put(id,uName);
+                            }
+                    );
                     System.out.println("Game for Room " + roomId + " Is Started");
-                    return new GameStartingRequest(true,room.getOnlinePlayersId(),roomId);
+                    return new GameStartingRequest(true,room.getOnlinePlayersId(),roomId,playersUsername);
                 }
             }
         }
         List<String> roomCreatorUserId = new ArrayList<>();
         roomCreatorUserId.add(user.getUserId());
         // send back room id to room creator
-        return new GameStartingRequest(false,roomCreatorUserId,roomId);
+        return new GameStartingRequest(false,roomCreatorUserId,roomId,null);
+    }
+
+    public boolean checkIfRoomExist(String roomID) {
+        return redisService.isDataExistInSet("online_rooms",roomID);
     }
 }
 

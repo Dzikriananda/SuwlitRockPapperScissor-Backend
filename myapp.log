@@ -1,136 +1,65 @@
-2025-06-28 18:56:30 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 18:58:29 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 18:59:06 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:02:56 [http-nio-8080-exec-4] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:03:58 [http-nio-8080-exec-9] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:12:48 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:14:22 [http-nio-8080-exec-4] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:14:40 [http-nio-8080-exec-8] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:17:22 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:17:31 [http-nio-8080-exec-4] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:18:04 [http-nio-8080-exec-3] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:18:12 [http-nio-8080-exec-4] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:32:27 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:32:57 [http-nio-8080-exec-5] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 19:32:57 [http-nio-8080-exec-5] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=laquarius@gmail.com, password=abcdefgh)
-2025-06-28 19:33:03 [http-nio-8080-exec-6] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 19:33:03 [http-nio-8080-exec-6] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=abcdefgh@gmail.com, password=abcdefgh)
-2025-06-28 19:33:03 [http-nio-8080-exec-6] INFO  Important - Error at /login: Cannot get Jedis connection
-2025-06-28 19:33:10 [http-nio-8080-exec-8] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 19:33:10 [http-nio-8080-exec-8] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=abcdefgh@gmail.com, password=abcdefgh)
-2025-06-28 19:33:10 [http-nio-8080-exec-8] INFO  Important - Error at /login: Cannot get Jedis connection
-2025-06-28 19:34:23 [http-nio-8080-exec-10] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 19:34:23 [http-nio-8080-exec-10] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=abcdefgh@gmail.com, password=abcdefgh)
-2025-06-28 19:40:53 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 19:40:53 [http-nio-8080-exec-2] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=laquarius@gmail.com, password=abcdefgh)
-2025-06-28 19:40:56 [http-nio-8080-exec-4] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:41:08 [http-nio-8080-exec-3] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:41:08 [http-nio-8080-exec-3] INFO  Important -  ======== START REGISTRATION STATEMENT ========== 
-2025-06-28 19:41:08 [http-nio-8080-exec-3] INFO  Important - {"username":"plb_dreamybull","email":"laquarius@gmail.com","password":"abcdefgh"}
-2025-06-28 19:41:08 [http-nio-8080-exec-3] INFO  Important -  ======== END REGISTRATION STATEMENT ========== 
-2025-06-28 19:41:12 [http-nio-8080-exec-7] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 19:41:12 [http-nio-8080-exec-7] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=laquarius@gmail.com, password=abcdefgh)
-2025-06-28 19:41:12 [http-nio-8080-exec-7] INFO  Important - Error at /login: Cannot get Jedis connection
-2025-06-28 19:41:46 [http-nio-8080-exec-5] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 19:41:46 [http-nio-8080-exec-5] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=laquarius@gmail.com, password=abcdefgh)
-2025-06-28 19:44:21 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:45:36 [http-nio-8080-exec-7] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:51:20 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:51:25 [http-nio-8080-exec-2] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:51:30 [http-nio-8080-exec-5] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:51:35 [http-nio-8080-exec-7] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:51:40 [http-nio-8080-exec-6] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:51:45 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:51:51 [http-nio-8080-exec-2] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:52:01 [http-nio-8080-exec-4] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:52:15 [http-nio-8080-exec-9] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:52:36 [http-nio-8080-exec-8] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:53:08 [http-nio-8080-exec-10] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:55:00 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:56:00 [http-nio-8080-exec-2] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:57:00 [http-nio-8080-exec-5] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:58:00 [http-nio-8080-exec-7] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:59:30 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 19:59:46 [http-nio-8080-exec-2] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:00:23 [http-nio-8080-exec-10] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:00:28 [http-nio-8080-exec-3] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:00:33 [http-nio-8080-exec-2] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:00:38 [http-nio-8080-exec-7] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:00:43 [http-nio-8080-exec-8] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:02:11 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:02:45 [http-nio-8080-exec-4] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:04:39 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:06:37 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:06:53 [http-nio-8080-exec-7] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:07:40 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:07:52 [http-nio-8080-exec-8] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:12:21 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:12:28 [http-nio-8080-exec-4] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:13:21 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:13:29 [http-nio-8080-exec-2] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:14:23 [http-nio-8080-exec-10] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:14:27 [http-nio-8080-exec-2] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:16:36 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:16:41 [http-nio-8080-exec-3] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:16:46 [http-nio-8080-exec-5] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:16:52 [http-nio-8080-exec-7] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:16:57 [http-nio-8080-exec-9] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:17:02 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:17:08 [http-nio-8080-exec-3] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:17:18 [http-nio-8080-exec-5] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:17:33 [http-nio-8080-exec-7] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:17:55 [http-nio-8080-exec-9] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:18:28 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:19:16 [http-nio-8080-exec-3] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:20:17 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:22:09 [http-nio-8080-exec-2] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:23:09 [http-nio-8080-exec-4] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:23:46 [http-nio-8080-exec-1] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:23:51 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:23:57 [http-nio-8080-exec-3] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:24:03 [http-nio-8080-exec-4] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:24:09 [http-nio-8080-exec-8] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:24:15 [http-nio-8080-exec-10] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:24:21 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:24:27 [http-nio-8080-exec-3] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:24:33 [http-nio-8080-exec-4] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:24:39 [http-nio-8080-exec-8] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:24:45 [http-nio-8080-exec-10] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:24:51 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:24:57 [http-nio-8080-exec-3] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:25:03 [http-nio-8080-exec-4] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:25:09 [http-nio-8080-exec-8] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:25:16 [http-nio-8080-exec-10] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:25:24 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:25:34 [http-nio-8080-exec-3] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:25:42 [http-nio-8080-exec-4] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:25:49 [http-nio-8080-exec-8] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:25:55 [http-nio-8080-exec-10] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:26:01 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:26:07 [http-nio-8080-exec-3] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:26:13 [http-nio-8080-exec-4] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:26:19 [http-nio-8080-exec-7] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:26:25 [http-nio-8080-exec-9] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:26:31 [http-nio-8080-exec-10] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:26:37 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:26:43 [http-nio-8080-exec-3] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:26:57 [http-nio-8080-exec-1] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:27:03 [http-nio-8080-exec-3] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:27:09 [http-nio-8080-exec-4] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:27:16 [http-nio-8080-exec-5] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:27:22 [http-nio-8080-exec-9] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:27:27 [http-nio-8080-exec-10] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:27:32 [http-nio-8080-exec-3] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-28 20:27:41 [http-nio-8080-exec-4] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:27:46 [http-nio-8080-exec-5] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:27:50 [http-nio-8080-exec-9] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:27:52 [http-nio-8080-exec-10] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:27:55 [http-nio-8080-exec-3] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:27:57 [http-nio-8080-exec-4] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:28:00 [http-nio-8080-exec-5] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:28:03 [http-nio-8080-exec-9] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:28:09 [http-nio-8080-exec-10] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:28:17 [http-nio-8080-exec-3] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:28:29 [http-nio-8080-exec-4] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:28:53 [http-nio-8080-exec-5] INFO  Important - Request come from user : 127.0.0.1
-2025-06-28 20:29:00 [http-nio-8080-exec-8] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:33:34 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-07-09 20:33:34 [http-nio-8080-exec-2] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=laquariusbrown@gmail.com, password=abcdefgh)
+2025-07-09 20:38:12 [http-nio-8080-exec-5] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-07-09 20:38:12 [http-nio-8080-exec-5] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=laquariusbrown@gmail.com, password=abcdefgh)
+2025-07-09 20:38:48 [http-nio-8080-exec-6] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-07-09 20:38:48 [http-nio-8080-exec-6] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=ambatukam@gmail.com, password=abcdefgh)
+2025-07-09 20:38:59 [http-nio-8080-exec-7] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-07-09 20:38:59 [http-nio-8080-exec-7] INFO  Important -  ======== START REGISTRATION STATEMENT ========== 
+2025-07-09 20:38:59 [http-nio-8080-exec-7] INFO  Important - Error while register:JDBC exception executing SQL [INSERT INTO users(email, username, password,user_id) VALUES (?, ?, ?, ?) RETURNING id] [ERROR: duplicate key value violates unique constraint "users_username_key"
+  Detail: Key (username)=(plb_dreamybull_xxx) already exists.] [n/a]; SQL [n/a]; constraint [users_username_key]
+2025-07-09 20:39:07 [http-nio-8080-exec-8] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-07-09 20:39:07 [http-nio-8080-exec-8] INFO  Important -  ======== START REGISTRATION STATEMENT ========== 
+2025-07-09 20:39:07 [http-nio-8080-exec-8] INFO  Important - {"username":"ambatukhan","email":"ambatukam@gmail.com","password":"abcdefgh"}
+2025-07-09 20:39:07 [http-nio-8080-exec-8] INFO  Important -  ======== END REGISTRATION STATEMENT ========== 
+2025-07-09 20:39:10 [http-nio-8080-exec-9] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-07-09 20:39:10 [http-nio-8080-exec-9] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=ambatukam@gmail.com, password=abcdefgh)
+2025-07-09 20:42:44 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:42:49 [http-nio-8080-exec-3] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:44:37 [http-nio-8080-exec-5] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:44:42 [http-nio-8080-exec-7] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:44:47 [http-nio-8080-exec-9] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:44:52 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:44:57 [http-nio-8080-exec-3] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:45:02 [http-nio-8080-exec-5] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:45:07 [http-nio-8080-exec-7] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:45:12 [http-nio-8080-exec-9] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:45:18 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:45:26 [http-nio-8080-exec-3] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:45:38 [http-nio-8080-exec-5] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:45:56 [http-nio-8080-exec-7] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:48:30 [http-nio-8080-exec-9] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:48:38 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:48:51 [http-nio-8080-exec-5] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:51:14 [http-nio-8080-exec-1] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-07-09 20:51:17 [http-nio-8080-exec-3] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-07-09 20:52:03 [http-nio-8080-exec-7] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:52:14 [http-nio-8080-exec-5] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:53:53 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:53:55 [http-nio-8080-exec-4] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:54:08 [http-nio-8080-exec-9] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:54:12 [http-nio-8080-exec-2] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:56:33 [http-nio-8080-exec-1] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-07-09 20:56:36 [http-nio-8080-exec-6] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-07-09 20:56:46 [http-nio-8080-exec-10] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:56:57 [http-nio-8080-exec-2] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:59:07 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 20:59:13 [http-nio-8080-exec-3] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:01:02 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:01:10 [http-nio-8080-exec-3] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:02:16 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:02:20 [http-nio-8080-exec-3] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:11:07 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:11:13 [http-nio-8080-exec-6] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:19:09 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:19:19 [http-nio-8080-exec-3] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:21:49 [http-nio-8080-exec-8] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:21:58 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:23:00 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:23:07 [http-nio-8080-exec-4] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:24:52 [http-nio-8080-exec-2] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:24:56 [http-nio-8080-exec-3] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:28:01 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:28:07 [http-nio-8080-exec-3] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:29:17 [http-nio-8080-exec-1] INFO  Important - Request come from user : 127.0.0.1
+2025-07-09 21:29:21 [http-nio-8080-exec-4] INFO  Important - Request come from user : 127.0.0.1

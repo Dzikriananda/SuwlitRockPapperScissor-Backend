@@ -37,7 +37,7 @@ public class RedisCacheConfig {
     @Bean
     public RedisCacheConfiguration cacheConfiguration() {
         return RedisCacheConfiguration.defaultCacheConfig()
-                .entryTtl(Duration.ofMinutes(5)) // Set TTL to 5 minute
+                .entryTtl(Duration.ofDays(365)) // Set TTL to One Year
                 .disableCachingNullValues();
     }
 

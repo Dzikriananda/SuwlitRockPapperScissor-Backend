@@ -1,5 +1,6 @@
 package com.dzikriananda.suwlitrockpaperscissors.service;
 
+import jakarta.annotation.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -16,24 +17,43 @@ public class RedisService {
     @Autowired
     private StringRedisTemplate stringRedisTemplate;
 
-    public void saveData(String key, Object value) {
+    public void saveSimpleData(String key, Object value) {
         redisTemplate.opsForValue().set(key, value);
     }
 
-    public void saveDataComplex(String hashMap, String key, Object value) {
+    public void saveComplexData(String hashMap, String key, Object value) {
         stringRedisTemplate.opsForHash().put(hashMap, key, value);
     }
 
-    public void saveDataAsSet(String key, Object value) {
+    public void saveSetData(String key, Object value) {
         redisTemplate.opsForSet().add(key,value);
     }
 
-    public Set<Object> getSetData(String key) {
+
+    /*
+     Return a whole set, not a member of a set
+    */
+    public @Nullable Set<Object> getSetData(String key) {
         return redisTemplate.opsForSet().members(key);
     }
 
+    public Boolean isDataExistInSet(String setName,String data) {
+        return redisTemplate.opsForSet().isMember(setName,data);
+    }
 
-    public Object getData(String key) {
+    /*
+     Delete a member (single value) in a set
+    */
+    public Boolean deleteSetData(String setName,String data) {
+        Long result = redisTemplate.opsForSet().remove(setName,data);
+        if(result == 0) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    public Object getSimpleData(String key) {
         return redisTemplate.opsForValue().get(key);
     }
 

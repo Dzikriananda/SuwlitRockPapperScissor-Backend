@@ -34,5 +34,8 @@ public interface AuthRepository extends JpaRepository<User, Integer> {
 
 
 
+    @Query(value = "SELECT username FROM Users WHERE user_id = :user_id", nativeQuery = true)
+    List<Object> findUsername(@Param("user_id") String userId);
+
 
 }
