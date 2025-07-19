@@ -1,7 +1,7 @@
 package com.dzikriananda.suwlitrockpaperscissors.config;
 
 import com.dzikriananda.suwlitrockpaperscissors.interfaces.AuthService;
-import com.dzikriananda.suwlitrockpaperscissors.model.User;
+import com.dzikriananda.suwlitrockpaperscissors.model.database_model.User;
 import com.dzikriananda.suwlitrockpaperscissors.service.JwtService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

@@ -7,7 +7,7 @@ import com.dzikriananda.suwlitrockpaperscissors.enums.Status;
 import com.dzikriananda.suwlitrockpaperscissors.interfaces.AuthService;
 import com.dzikriananda.suwlitrockpaperscissors.model.LoginResponse;
 import com.dzikriananda.suwlitrockpaperscissors.model.ResponseClass;
-import com.dzikriananda.suwlitrockpaperscissors.model.User;
+import com.dzikriananda.suwlitrockpaperscissors.model.database_model.User;
 import com.dzikriananda.suwlitrockpaperscissors.service.JwtService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;

@@ -2,7 +2,7 @@ package com.dzikriananda.suwlitrockpaperscissors.service;
 
 import com.dzikriananda.suwlitrockpaperscissors.dto.RegisterDto;
 import com.dzikriananda.suwlitrockpaperscissors.interfaces.AuthService;
-import com.dzikriananda.suwlitrockpaperscissors.model.User;
+import com.dzikriananda.suwlitrockpaperscissors.model.database_model.User;
 import com.dzikriananda.suwlitrockpaperscissors.repository.AuthRepository;
 import com.dzikriananda.suwlitrockpaperscissors.util.StringHelper;
 import org.springframework.beans.factory.annotation.Autowired;

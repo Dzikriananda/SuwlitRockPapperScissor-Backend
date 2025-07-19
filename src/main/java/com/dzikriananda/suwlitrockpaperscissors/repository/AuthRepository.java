@@ -1,6 +1,6 @@
 package com.dzikriananda.suwlitrockpaperscissors.repository;
 
-import com.dzikriananda.suwlitrockpaperscissors.model.User;
+import com.dzikriananda.suwlitrockpaperscissors.model.database_model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

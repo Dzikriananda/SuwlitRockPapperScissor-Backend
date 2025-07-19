@@ -31,14 +31,14 @@ public class WebSocketController {
     public void initBroadcast() {
         eventService.getGamePlayResultListener()
                 .onErrorContinue((throwable, value) -> {
-                    System.err.println("Error while handling finished Game " + value);
+                    System.err.println("Error while handling event to user " + value);
                     throwable.printStackTrace();
                 }).
                 subscribe(result-> {
                             try{
                                 sentEventToUsers(result.getUserIds(),result.getGameStatus());
                             } catch (Exception e) {
-                                System.err.println("Error while handling finished Game at controller");
+                                System.err.println("Error while handling event Game at controller");
                                 e.printStackTrace();
                             }
                         }
@@ -57,7 +57,6 @@ public class WebSocketController {
     }
 
     @MessageMapping("/room")
-//    @SendTo("/topic/room")
     public void game(MoveRequest moveRequest) {
         gameService.insertMove(moveRequest);
     }

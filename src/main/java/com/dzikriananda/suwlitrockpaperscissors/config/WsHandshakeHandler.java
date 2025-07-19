@@ -1,19 +1,17 @@
 package com.dzikriananda.suwlitrockpaperscissors.config;
 
 import com.dzikriananda.suwlitrockpaperscissors.interfaces.AuthService;
-import com.dzikriananda.suwlitrockpaperscissors.model.User;
+import com.dzikriananda.suwlitrockpaperscissors.model.database_model.User;
 import com.dzikriananda.suwlitrockpaperscissors.service.JwtService;
 import com.dzikriananda.suwlitrockpaperscissors.util.customexception.JwtWsHandshakeException;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.server.ServerHttpRequest;
 import org.springframework.web.socket.WebSocketHandler;
-import org.springframework.web.socket.server.HandshakeFailureException;
 import org.springframework.web.socket.server.support.DefaultHandshakeHandler;
 
 import java.security.Principal;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
+
 public class WsHandshakeHandler extends DefaultHandshakeHandler {
 
     private final JwtService jwtService;

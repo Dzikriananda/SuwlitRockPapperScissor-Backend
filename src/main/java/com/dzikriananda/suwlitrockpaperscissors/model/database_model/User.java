@@ -1,4 +1,4 @@
-package com.dzikriananda.suwlitrockpaperscissors.model;
+package com.dzikriananda.suwlitrockpaperscissors.model.database_model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

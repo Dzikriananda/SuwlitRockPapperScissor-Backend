@@ -1,7 +1,7 @@
 package com.dzikriananda.suwlitrockpaperscissors.interfaces;
 
 import com.dzikriananda.suwlitrockpaperscissors.dto.RegisterDto;
-import com.dzikriananda.suwlitrockpaperscissors.model.User;
+import com.dzikriananda.suwlitrockpaperscissors.model.database_model.User;
 
 import java.util.List;
 import java.util.Set;

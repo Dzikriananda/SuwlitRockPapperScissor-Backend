@@ -1,17 +1,17 @@
 package com.dzikriananda.suwlitrockpaperscissors.service;
 
 
+import com.dzikriananda.suwlitrockpaperscissors.dto.MatchHistoryDTO;
 import com.dzikriananda.suwlitrockpaperscissors.interfaces.AuthService;
+import com.dzikriananda.suwlitrockpaperscissors.model.database_model.MatchHistory;
 import com.dzikriananda.suwlitrockpaperscissors.model.game.*;
+import com.dzikriananda.suwlitrockpaperscissors.repository.MatchHistoryRepository;
 import com.dzikriananda.suwlitrockpaperscissors.util.StringHelper;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Service
@@ -35,6 +35,9 @@ public class GameService {
 
     @Autowired
     AuthService authService;
+
+    @Autowired
+    MatchHistoryRepository matchHistoryRepository;
 
 
     @PostConstruct
@@ -84,33 +87,7 @@ public class GameService {
                 System.err.println("Error handling disconnect for sessionId = " + disconnectSessionId);
                 e.printStackTrace();
             }
-//            try {
-//                OnlineUser disconnectedUser = onlineUsers.get(disconnectSessionId);
-//                if(disconnectedUser != null) {
-//                    Room room = roomList.get(disconnectedUser.getRoomId());
-//                    if (room != null) {
-//                        boolean isUserOnline = room.isUserOnline(disconnectedUser.getUserId());
-//                        if(isUserOnline) {
-//                            room.disconnectPlayer(disconnectedUser.getUserId());
-//                            System.out.println("Online Players at Room : "+ room.getId() + " After Disconnected one player : " + room.getOnlinePlayers());
-//                            if(room.getOnlinePlayers() == 0){
-//                                finishRoomPrematurely(room.getId());
-//                            }
-//                        } else {
-//                            System.out.println("A User Try to Disconnect more than 1 time :" + disconnectSessionId);
-//                        }
-//                    } else {
-//                        System.out.println("A User Try to Disconnect more than 1 time :" + disconnectSessionId);
-//                    }
-//                } else {
-//                    System.out.println("A User Try to Disconnect more than 1 time :" + disconnectSessionId);
-//                }
-//
-//            } catch (Exception e) {
-//                System.err.println("Error handling disconnected user listener : " + disconnectSessionId);
-//                e.printStackTrace();
-//
-//            }
+
         });
     }
 
@@ -161,13 +138,20 @@ public class GameService {
     }
 
     public void addUsersScoreToDb(String roomId) {
-        List<GameResult> usersResult = roomList.get(roomId).getUsersGameResult();
-        usersResult.forEach(gameResult -> {
-            System.out.println("user : " + gameResult.getUserId() + " Score : " + gameResult.getScore());
-        });
-        /*
-            TODO ADD USERS SCORE AFTER FINISHED GAME TO THE DB
-        */
+//        List<GameResult> usersResult = roomList.get(roomId).getUsersGameResult();
+//        usersResult.forEach(gameResult -> {
+//            System.out.println("user : " + gameResult.getUserId() + " Score : " + gameResult.getScore());
+//        });
+        MatchHistoryDTO matchResult = roomList.get(roomId).getMatchResult();
+        matchHistoryRepository.insertMatch(
+                matchResult.getPlayer1Id(),
+                matchResult.getPlayer2Id(),
+                matchResult.getWinnerId(),
+                matchResult.getScorePlayer1(),
+                matchResult.getScorePlayer2(),
+                matchResult.getRoundsPlayer1(),
+                matchResult.getRoundsPlayer2()
+        );
     }
 
     public void insertMove(MoveRequest moveRequest) {
@@ -188,7 +172,7 @@ public class GameService {
                     playersUsername.put(id,username);
                 }
         );
-        GameStatus roomState = new GameStatus(room.getPlayersScore(),room.getPlayersRoundScore(),room.getPlayersMove(),playersUsername);
+        GameStatus roomState = new GameStatus(room.getPlayersScore(),room.getPlayersRoundScore(),room.getPlayersMove(),playersUsername,room.getTotalMove());
         return roomState;
     }
 
@@ -242,6 +226,16 @@ public class GameService {
 
     public boolean checkIfRoomExist(String roomID) {
         return redisService.isDataExistInSet("online_rooms",roomID);
+    }
+
+    public List<MatchHistoryDTO> getAllMatchHistoryByUserId(String userId) {
+        try {
+            List<MatchHistory> rawMatchHistory =  matchHistoryRepository.findAllByUserId(userId);
+            return rawMatchHistory.stream().map(match -> new MatchHistoryDTO(match)).toList();
+        } catch(Exception e) {
+            System.out.println("Error when get match history " + e.getMessage());
+            return Collections.emptyList();
+        }
     }
 }
 

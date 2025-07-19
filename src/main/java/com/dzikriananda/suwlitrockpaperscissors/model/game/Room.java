@@ -1,4 +1,5 @@
 package com.dzikriananda.suwlitrockpaperscissors.model.game;
+import com.dzikriananda.suwlitrockpaperscissors.dto.MatchHistoryDTO;
 import com.dzikriananda.suwlitrockpaperscissors.enums.OnlineStatus;
 import com.dzikriananda.suwlitrockpaperscissors.enums.Result;
 import com.dzikriananda.suwlitrockpaperscissors.service.BroadcastEventService;
@@ -24,12 +25,14 @@ public class Room {
     private boolean isGameStarted;
     private int currentRound;
     private int currentMove;
+    private int totalMove;
     private Map<String, Integer> playersRoundScore;
     private final int maxRound;
     private final int maxPlay;
     private final BroadcastEventService broadcastEventService;
     private List<GameResult> usersGameResult;
     private final int scoreMultiplier;
+    private MatchHistoryDTO matchResult;
 
 
 
@@ -45,10 +48,12 @@ public class Room {
         this.currentMove = 0;
         this.playersRoundScore = new HashMap<>();
         this.maxRound = 3;
-        this.maxPlay = 2;
+        this.maxPlay = 5;
         this.broadcastEventService = broadcastEventService;
         this.usersGameResult = new ArrayList<>();
         this.scoreMultiplier = 50;
+        this.totalMove = 0;
+        this.matchResult = new MatchHistoryDTO();
 
     }
 
@@ -64,24 +69,24 @@ public class Room {
                 moveAutoPilot(id);
             }
         });
+        System.out.println("is players ready" + isPlayersMoveReady.toString());
         if( isPlayersMoveReady.get(onlinePlayersId.get(0)) && isPlayersMoveReady.get(onlinePlayersId.get(1)) ){
             System.out.println("play game");
             play();
         }
-//        if(playersMove.get(onlinePlayersId.get(0)) != null && playersMove.get(onlinePlayersId.get(1)) != null){
-//            System.out.println("play game");
-//            play();
-//        }
     }
 
     public void moveAutoPilot(String userId) {
         int random = ThreadLocalRandom.current().nextInt(1, 4);
+        System.out.println("Move Auto Pilot with rand value : "+random);
         Move randomMove = switch (random) {
             case 1 -> Move.ROCK;
             case 2 -> Move.PAPER;
+            case 3 -> Move.SCISSORS;
             default -> Move.SCISSORS;
         };
         playersMove.put(userId, randomMove);
+        isPlayersMoveReady.put(userId,true);
     }
 
 
@@ -106,9 +111,7 @@ public class Room {
             //Draw
         }
         System.out.println(playersScore);
-        //Send broadcast to game service
-        broadcastEventService.broadcastGameResultRoomId(id);
-
+        totalMove++;
         //Dont need to clear playersMove as the autopilot is based on userOnline status, not nullability of playersMove
 //        playersMove.clear();
         currentMove++;
@@ -119,14 +122,42 @@ public class Room {
             if(currentRound == maxRound) {
                 finishGame();
             }
+        } else {
+            broadcastEventService.broadcastGameResultRoomId(id);
         }
     }
 
     public void finishGame() {
+        MatchHistoryDTO matchResult = new MatchHistoryDTO();
+        String playerOneId = onlinePlayersId.get(0);
+        String playerTwoId = onlinePlayersId.get(1);
+        int playerOneRoundsScore = playersRoundScore.get(playerOneId);
+        int playerTwoRoundsScore = playersRoundScore.get(playerTwoId);
+        int playerOneGameScore = playerOneRoundsScore * scoreMultiplier;
+        int playerTwoGameScore = playerTwoRoundsScore * scoreMultiplier;
+        matchResult.setPlayer1Id(playerOneId);
+        matchResult.setPlayer2Id(playerTwoId);
+        matchResult.setScorePlayer1(playerOneGameScore);
+        matchResult.setScorePlayer2(playerTwoGameScore);
+        matchResult.setRoundsPlayer1(playerOneRoundsScore);
+        matchResult.setRoundsPlayer2(playerTwoRoundsScore);
+        String winnerId;
+        if(playersRoundScore.get(playerOneId) > playersRoundScore.get(playerTwoId)) {
+            winnerId = playerOneId;
+        } else if (playersRoundScore.get(playerOneId) < playersRoundScore.get(playerTwoId)) {
+            winnerId = playerTwoId;
+        } else {
+            winnerId = null;
+        }
+        matchResult.setWinnerId(winnerId);
+        this.matchResult = matchResult;
+
         playersRoundScore.forEach((id,score) -> {
             GameResult userResult = new GameResult(id,score * scoreMultiplier);
             usersGameResult.add(userResult);
         });
+
+
         broadcastEventService.broadcastFinishedRoom(id);
     }
 
@@ -148,6 +179,7 @@ public class Room {
         System.out.println("Round Finished, score : "+ playersRoundScore);
         playersScore.replaceAll((playerId, score) -> 0);
         currentRound++;
+        broadcastEventService.broadcastGameResultRoomId(id);
 
     }
 
@@ -177,6 +209,7 @@ public class Room {
         playersOnlineStatus.put(id,OnlineStatus.ONLINE);
         onlinePlayers++;
         if(!isGameStarted){
+            isPlayersMoveReady.put(id,false);
             playersScore.put(id,0);
             playersRoundScore.put(id,0);
         }

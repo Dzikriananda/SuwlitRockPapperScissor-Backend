@@ -1,5 +1,0 @@
-2025-06-29 00:00:59 [http-nio-8080-exec-1] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-29 00:00:59 [http-nio-8080-exec-1] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=laquarius@gmail.com, password=abcdefgh)
-2025-06-29 00:00:59 [http-nio-8080-exec-1] INFO  Important - Error at /login: Cannot get Jedis connection
-2025-06-29 00:01:47 [http-nio-8080-exec-4] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
-2025-06-29 00:01:47 [http-nio-8080-exec-4] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=laquarius@gmail.com, password=abcdefgh)
