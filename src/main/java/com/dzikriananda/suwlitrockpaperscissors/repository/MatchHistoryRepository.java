@@ -21,6 +21,13 @@ public interface MatchHistoryRepository extends JpaRepository<MatchHistory, UUID
 
     @Query(value = """
         SELECT * FROM match_history 
+        WHERE player1_id = :userId OR player2_id = :userId
+        ORDER BY match_time DESC LIMIT 50
+        """, nativeQuery = true)
+    List<MatchHistory> findLast50MatchByUserId(@Param("userId") String userId);
+
+    @Query(value = """
+        SELECT * FROM match_history 
         WHERE winner_id = :userId
         ORDER BY match_time DESC
         """, nativeQuery = true)

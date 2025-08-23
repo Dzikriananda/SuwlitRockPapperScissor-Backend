@@ -15,4 +15,8 @@ public interface AuthService {
     Set<Object> getAllLoggedUsers();
 
     String getUsername(String userId);
+
+    String getUserIdByEmail(String email);
+
+    String getUserIdByEmailFromJwt(String jwtToken);
 }

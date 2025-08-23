@@ -32,6 +32,10 @@ public class AuthServiceImpl implements AuthService {
     @Autowired
     private StringHelper stringHelper;
 
+    @Autowired
+    JwtService jwtService;
+
+
     @Override
     public void saveUser(RegisterDto registerDto) {
         String userId = stringHelper.generateUserId();
@@ -88,6 +92,23 @@ public class AuthServiceImpl implements AuthService {
         List<Object> result = authRepository.findUsername(userId);
         String username = (String) result.get(0);
         return username;
+    }
+
+    @Override
+    public String getUserIdByEmail(String email) {
+        List<Object> result = authRepository.findUserIdByEmail(email);
+        String userId = (String) result.get(0);
+        return userId;
+    }
+
+    @Override
+    public String getUserIdByEmailFromJwt(String jwtToken) {
+        String email = jwtService.extractUsername(jwtToken);
+        System.out.println("extracted email is : " + email);
+        List<Object> result = authRepository.findUserIdByEmail(email);
+        System.out.println("db res : " + result);
+        String userId = (String) result.get(0);
+        return userId;
     }
 
 

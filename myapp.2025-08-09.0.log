@@ -1,0 +1,17 @@
+2025-08-09 18:25:10 [http-nio-8080-exec-1] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-08-09 18:25:10 [http-nio-8080-exec-1] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=ambatukam@gmail.com, password=ambatukam)
+2025-08-09 18:25:20 [http-nio-8080-exec-3] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-08-09 18:25:20 [http-nio-8080-exec-3] INFO  Important -  ======== START REGISTRATION STATEMENT ========== 
+2025-08-09 18:25:20 [http-nio-8080-exec-3] INFO  Important - Error while register:JDBC exception executing SQL [INSERT INTO users(email, username, password,user_id) VALUES (?, ?, ?, ?) RETURNING id] [ERROR: duplicate key value violates unique constraint "users_email_key"
+  Detail: Key (email)=(ambatukam12@gmail.com) already exists.] [n/a]; SQL [n/a]; constraint [users_email_key]
+2025-08-09 18:25:34 [http-nio-8080-exec-4] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-08-09 18:25:34 [http-nio-8080-exec-4] INFO  Important - Endpoint /login accesed with payload : LoginDto(username=null, email=ambatukam12@gmail.com, password=abcdefgh)
+2025-08-09 18:26:24 [http-nio-8080-exec-5] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-08-09 18:35:09 [http-nio-8080-exec-3] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-08-09 19:40:32 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-08-09 19:42:58 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-08-09 19:46:06 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-08-09 19:47:07 [http-nio-8080-exec-1] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-08-09 19:49:39 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-08-09 19:54:31 [http-nio-8080-exec-5] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1
+2025-08-09 19:58:25 [http-nio-8080-exec-2] INFO  Important - Request come from user : 0:0:0:0:0:0:0:1

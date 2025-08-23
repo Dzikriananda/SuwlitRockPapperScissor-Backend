@@ -3,8 +3,10 @@ package com.dzikriananda.suwlitrockpaperscissors.service;
 
 import com.dzikriananda.suwlitrockpaperscissors.dto.MatchHistoryDTO;
 import com.dzikriananda.suwlitrockpaperscissors.interfaces.AuthService;
+import com.dzikriananda.suwlitrockpaperscissors.model.database_model.LeaderboardItem;
 import com.dzikriananda.suwlitrockpaperscissors.model.database_model.MatchHistory;
 import com.dzikriananda.suwlitrockpaperscissors.model.game.*;
+import com.dzikriananda.suwlitrockpaperscissors.repository.LeaderboardRepository;
 import com.dzikriananda.suwlitrockpaperscissors.repository.MatchHistoryRepository;
 import com.dzikriananda.suwlitrockpaperscissors.util.StringHelper;
 import jakarta.annotation.PostConstruct;
@@ -38,6 +40,8 @@ public class GameService {
 
     @Autowired
     MatchHistoryRepository matchHistoryRepository;
+
+
 
 
     @PostConstruct
@@ -237,5 +241,16 @@ public class GameService {
             return Collections.emptyList();
         }
     }
+
+    public List<MatchHistoryDTO> getLast50MatchHistoryByUserId(String userId) {
+        try {
+            List<MatchHistory> rawMatchHistory =  matchHistoryRepository.findLast50MatchByUserId(userId);
+            return rawMatchHistory.stream().map(match -> new MatchHistoryDTO(match)).toList();
+        } catch(Exception e) {
+            System.out.println("Error when get match history " + e.getMessage());
+            return Collections.emptyList();
+        }
+    }
+
 }
 
