@@ -1,6 +1,7 @@
 package com.dzikriananda.suwlitrockpaperscissors.controller;
 
 
+import com.dzikriananda.suwlitrockpaperscissors.dto.GoogleSignInDto;
 import com.dzikriananda.suwlitrockpaperscissors.dto.LoginDto;
 import com.dzikriananda.suwlitrockpaperscissors.dto.RegisterDto;
 import com.dzikriananda.suwlitrockpaperscissors.enums.Status;
@@ -10,6 +11,10 @@ import com.dzikriananda.suwlitrockpaperscissors.model.ResponseClass;
 import com.dzikriananda.suwlitrockpaperscissors.model.database_model.User;
 import com.dzikriananda.suwlitrockpaperscissors.service.JwtService;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
+import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
+import com.google.api.client.http.javanet.NetHttpTransport;
+import com.google.api.client.json.gson.GsonFactory;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
@@ -26,6 +31,7 @@ import org.springframework.security.web.authentication.logout.SecurityContextLog
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -100,6 +106,27 @@ public class AuthController {
             log.info("Error at /login: " + e.getMessage());
             fileLogger.info("Error at /login: " + e.getMessage());
             return ResponseEntity.badRequest().body("An Error has Occured, Please Try Again Later");
+        }
+    }
+
+    @PostMapping(value = "/google-login", consumes = "application/json", produces = "application/json")
+    public ResponseEntity googleLogin(@RequestBody @Validated GoogleSignInDto userData) {
+        try {
+            System.out.println("Request come : " + userData.getGoogleIdToken() );
+            User user = authService.loginByGoogle(userData.getGoogleIdToken());
+            if(user != null) {
+                System.out.println("User Found With : "+ user.getEmail() + "\n" + user.getUsername());
+                String token = jwtService.generateToken(user);
+                LoginResponse response = new LoginResponse(user.getUserId(),user.getUsername(),user.getEmail(),token);
+                ResponseClass loginResponse = new ResponseClass<LoginResponse>(response,Status.Success.name(),"Successfully logged in With Google");
+                return ResponseEntity.ok(loginResponse);
+            } else {
+                ResponseClass failedResponse = new ResponseClass(null,"Failed","Credential Invalid");
+                return ResponseEntity.badRequest().body(failedResponse);
+            }
+        } catch (Exception e){
+            ResponseClass failedResponse = new ResponseClass(null,"Failed","An Error Has Been Occured");
+            return ResponseEntity.badRequest().body(failedResponse);
         }
     }
 

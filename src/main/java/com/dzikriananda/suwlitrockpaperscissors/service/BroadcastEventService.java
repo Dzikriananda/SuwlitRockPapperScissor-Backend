@@ -49,7 +49,7 @@ public class BroadcastEventService {
         System.out.println("try to emit broadcastGameResultRoomId play at room : " + message);
         Sinks.EmitResult result = gameResultRoomIdSink.tryEmitNext(message);
         if (result.isFailure()) {
-            System.out.println("Failed to emit broadcastGameResultRoomId  message: " + result);
+            System.out.println("Failed to emit  broadcastGameResultRoomId  message: " + result);
         }
     }
 

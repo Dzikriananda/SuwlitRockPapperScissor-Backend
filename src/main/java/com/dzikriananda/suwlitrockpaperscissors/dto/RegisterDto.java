@@ -20,6 +20,5 @@ public class RegisterDto {
     @Email(message = "Invalid email format")
     private String email; // Required for register, optional for login
 
-    @NotEmpty(message = "Password should not be empty")
-    private String password; // Always required
+    private String password;
 }

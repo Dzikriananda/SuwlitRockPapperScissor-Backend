@@ -5,6 +5,8 @@ import com.dzikriananda.suwlitrockpaperscissors.interfaces.AuthService;
 import com.dzikriananda.suwlitrockpaperscissors.model.database_model.User;
 import com.dzikriananda.suwlitrockpaperscissors.repository.AuthRepository;
 import com.dzikriananda.suwlitrockpaperscissors.util.StringHelper;
+import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
+import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -35,6 +37,9 @@ public class AuthServiceImpl implements AuthService {
     @Autowired
     JwtService jwtService;
 
+    @Autowired
+    GoogleIdTokenVerifier googleIdTokenVerifier;
+
 
     @Override
     public void saveUser(RegisterDto registerDto) {
@@ -52,9 +57,11 @@ public class AuthServiceImpl implements AuthService {
                 .builder()
                 .email(registerDto.getEmail())
                 .username(registerDto.getUsername())
-                .password(passwordEncoder.encode(registerDto.getPassword()))
                 .userId(userId)
                 .build();
+        if(registerDto.getPassword() != null){
+            userData.setPassword(passwordEncoder.encode(registerDto.getPassword()));
+        }
         authRepository.saveUser(userData.getEmail(), userData.getUsername(), userData.getPassword(), userData.getUserId());
     }
 
@@ -83,15 +90,47 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    public User loginByGoogle(String googleIdToken){
+        try {
+            GoogleIdToken idToken = googleIdTokenVerifier.verify(googleIdToken);
+            if (idToken == null) {
+                throw new IllegalAccessException("Invalid id_token");
+            }
+            String email = idToken.getPayload().getEmail();
+            String username = email.split("@")[0];
+
+            User userFromDb = findUserByEmail(email);
+            //New User
+            if (userFromDb == null) {
+                System.out.println("New User, Registering..........");
+                RegisterDto newUser = new RegisterDto(username,email,null);
+                saveUser(newUser);
+                userFromDb = findUserByEmail(email);
+            } else {
+                System.out.println("User Found, Logging In..........");
+            }
+            return userFromDb;
+
+        } catch(Exception e){
+            System.out.println("Error " + e.getMessage());
+            return null;
+        }
+    }
+
+    @Override
     public Set<Object> getAllLoggedUsers() {
         return redisService.getSetData("loggedUsers");
     }
 
     @Override
     public String getUsername(String userId) {
-        List<Object> result = authRepository.findUsername(userId);
-        String username = (String) result.get(0);
-        return username;
+        if(userId == "Bot") {
+            return "Bot";
+        } else {
+            List<Object> result = authRepository.findUsername(userId);
+            String username = (String) result.get(0);
+            return username;
+        }
     }
 
     @Override

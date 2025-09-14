@@ -18,5 +18,7 @@ public interface AuthService {
 
     String getUserIdByEmail(String email);
 
+    User loginByGoogle(String googleIdToken);
+
     String getUserIdByEmailFromJwt(String jwtToken);
 }

@@ -1,14 +1,13 @@
 package com.dzikriananda.suwlitrockpaperscissors.model.game;
 import com.dzikriananda.suwlitrockpaperscissors.dto.MatchHistoryDTO;
+import com.dzikriananda.suwlitrockpaperscissors.enums.GameMode;
 import com.dzikriananda.suwlitrockpaperscissors.enums.OnlineStatus;
 import com.dzikriananda.suwlitrockpaperscissors.enums.Result;
 import com.dzikriananda.suwlitrockpaperscissors.service.BroadcastEventService;
 import lombok.Getter;
 import lombok.Setter;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+
+import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
 @Getter
@@ -23,6 +22,7 @@ public class Room {
     private Map<String, Boolean> isPlayersMoveReady;
     private Map<String, OnlineStatus> playersOnlineStatus;
     private boolean isGameStarted;
+    private GameMode gameMode;
     private int currentRound;
     private int currentMove;
     private int totalMove;
@@ -54,7 +54,6 @@ public class Room {
         this.scoreMultiplier = 50;
         this.totalMove = 0;
         this.matchResult = new MatchHistoryDTO();
-
     }
 
 
@@ -66,6 +65,9 @@ public class Room {
         isPlayersMoveReady.put(playerMove.getUserId(),true);
         playersOnlineStatus.forEach((id,userStatus) -> {
             if(userStatus.equals(OnlineStatus.OFFLINE)){
+                moveAutoPilot(id);
+            }
+            if(Objects.equals(id, "Bot")) {
                 moveAutoPilot(id);
             }
         });
@@ -214,5 +216,12 @@ public class Room {
             playersRoundScore.put(id,0);
         }
 //        isPlayersReady.put(id,true);
+    }
+
+    public void setupGameMode(GameMode gameMode) {
+        this.gameMode = gameMode;
+        if(gameMode == GameMode.VSBOT)  {
+            addPlayer("Bot");
+        }
     }
 }

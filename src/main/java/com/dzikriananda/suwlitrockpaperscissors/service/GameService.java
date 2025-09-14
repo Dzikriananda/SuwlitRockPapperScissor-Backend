@@ -2,6 +2,7 @@ package com.dzikriananda.suwlitrockpaperscissors.service;
 
 
 import com.dzikriananda.suwlitrockpaperscissors.dto.MatchHistoryDTO;
+import com.dzikriananda.suwlitrockpaperscissors.enums.GameMode;
 import com.dzikriananda.suwlitrockpaperscissors.interfaces.AuthService;
 import com.dzikriananda.suwlitrockpaperscissors.model.database_model.LeaderboardItem;
 import com.dzikriananda.suwlitrockpaperscissors.model.database_model.MatchHistory;
@@ -64,7 +65,7 @@ public class GameService {
             try {
                 OnlineUser disconnectedUser = onlineUsers.get(disconnectSessionId);
                 if (disconnectedUser == null) {
-                    System.out.println("Disconnect ignored: Unknown sessionId = " + disconnectSessionId);
+                    System.out.println("Disconnect ignored: already disconnected = " + disconnectSessionId);
                     return;
                 }
 
@@ -85,6 +86,11 @@ public class GameService {
 
                 if (room.getOnlinePlayers() == 0) {
                     finishRoomPrematurely(room.getId());
+                }
+                if(room.getGameMode() == GameMode.VSBOT) {
+                    if (room.getOnlinePlayers() == 1) {
+                        finishRoomPrematurely(room.getId());
+                    }
                 }
 
             } catch (Exception e) {
@@ -198,6 +204,7 @@ public class GameService {
             Room newRoom = new Room(reactiveClass);
             newRoom.setOnlinePlayers(0);
             newRoom.setId(id);
+            newRoom.setupGameMode(message.getGameMode());
             redisService.saveSetData("online_rooms",id);
             return newRoom;
         });
@@ -208,7 +215,6 @@ public class GameService {
             if(room.getOnlinePlayers() == 2){
                 if(room.isGameStarted()) {
                     //TODO CONTINUE FROM DISCONNECT FEATURE, RETURN LATEST GAMESTATE
-
                 } else {
                     Map<String,String> playersUsername = new HashMap<>();
                     room.getOnlinePlayersId().forEach(

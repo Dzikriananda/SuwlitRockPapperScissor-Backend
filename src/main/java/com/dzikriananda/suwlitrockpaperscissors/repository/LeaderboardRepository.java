@@ -38,6 +38,7 @@ public interface LeaderboardRepository extends JpaRepository<LeaderboardItem,Str
                     LEFT JOIN match_history mh\s
                         ON u.user_id = mh.player1_id\s
                         OR u.user_id = mh.player2_id
+                    WHERE u.user_id != 'Bot'
                     GROUP BY u.user_id, u.username
                 ) AS scores
                 WHERE total_score > 0

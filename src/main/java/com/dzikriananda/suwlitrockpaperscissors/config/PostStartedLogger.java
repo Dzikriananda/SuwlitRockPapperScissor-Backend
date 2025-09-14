@@ -16,6 +16,8 @@ public class PostStartedLogger {
     @Value("${spring.datasource.url}")
     private String dbUrl;
 
+
+
     @PostConstruct
     public void logConnection() {
         System.out.println("🔌 PostgreSQL connecting to: " + dbUrl);

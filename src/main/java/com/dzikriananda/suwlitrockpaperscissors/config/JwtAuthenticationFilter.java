@@ -55,6 +55,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
+        System.out.println("Accessing JWT Authentication Filter");
+
         String authHeader = request.getHeader("Authorization");
         fileLogger.info("Request come from user : " + request.getRemoteAddr());
         log.info(authHeader);
@@ -63,6 +65,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String requestUri = request.getRequestURI();
         System.out.println("uri : "+ requestUri);
+        System.out.println("Headers auth  " + authHeader);
 
 
 
@@ -85,13 +88,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
 
         //Check if the Bearer token exist in the request header
-        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+        if (authHeader == null || !authHeader.startsWith("Bearer ") || authHeader.contains("Unknown")) {
+            System.out.println("Headers auth Not found ");
             filterChain.doFilter(request, response);
             log.info("Bearer not found");
             return;
         }
         try {
             final String jwt = authHeader.substring(7);
+            System.out.println("Jwt : " +jwt);
             String userEmail = jwtService.extractUsername(jwt);
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
             log.info(userEmail + "Has Accessed Endpoint" + request.getRequestURI());
